@@ -1,0 +1,227 @@
+# Selected long-distance roads, with intermediate towns in route order
+Penzance|Falmouth|Saltash|Plymouth|Exeter|Bristol|Gloucester|Worcester|Birmingham|Stoke|Manchester|Liverpool
+Exeter|Weymouth|Bournemouth|Southampton|Portsmouth|Brighton|Dover|Canterbury|London
+Southampton|Reading|Oxford|Birmingham
+Bristol|Reading|London|Cambridge|Peterborough|Lincoln|Hull
+Swansea|Cardiff
+Portsmouth|London|Ipswich|Norwich
+London|Northampton|Leicester|Nottingham|Sheffield|Manchester
+London|Oxford|Coventry|Birmingham
+Harwich|Ipswich|Cambridge
+# France and the Channel ports
+Brest|Morlaix|Guingamp|Saint-Brieuc|Rennes|Laval|Le Mans|Chartres|Paris|Reims|Verdun|Metz|Forbach|Saarbrücken
+Brest|Quimper|Lorient|Vannes|Nantes|Angers|Tours|Blois|Orléans|Paris|Beauvais|Amiens|Abbeville|Boulogne|Calais|Dunkirk|Lille
+Rennes|Nantes|Poitiers|Tours|Le Mans|Alençon|Falaise|Caen|Bayeux|Carentan|Valognes|Cherbourg
+Vannes|Rennes|Saint-Malo|Avranches|Saint-Lô
+Saint-Nazaire|Nantes
+Avranches|Caen|Pont-l’Évêque|Lisieux|Bernay|Évreux|Mantes|Paris|Meaux|Châlons|Bar-le-Duc|Nancy|Sarrebourg|Saverne|Strasbourg
+Le Havre|Rouen|Mantes
+Paris|Compiègne|Saint-Quentin|Cambrai|Valenciennes|Mons|Brussels|Antwerp
+Paris|Soissons|Laon|Hirson|Charleville|Sedan|Longwy|Luxembourg|Trier
+Paris|Fontainebleau|Auxerre|Dijon|Besançon|Belfort|Mulhouse|Colmar|Strasbourg|Haguenau|Wissembourg
+Paris|Troyes|Chaumont|Langres|Dijon|Chalon
+Troyes|Saint-Dizier|Bar-le-Duc|Verdun|Sedan|Dinant|Namur
+Lille|Arras|Amiens|Rouen|Dieppe|Abbeville
+Arras|Cambrai|Saint-Quentin|Laon|Reims|Châlons|Troyes
+Lille|Valenciennes|Maubeuge|Hirson
+Reims|Rethel|Charleville
+Orléans|Bourges|Nevers|Chalon
+Tours|Châteauroux|Bourges
+Metz|Nancy|Épinal|Vesoul|Besançon
+Metz|Thionville|Luxembourg|Arlon|Bastogne|Liège
+Verdun|Thionville|Saarlouis|Saarbrücken|Pirmasens|Karlsruhe
+Nancy|Sarreguemines|Saarbrücken
+Sarreguemines|Bitche|Haguenau
+# Low Countries
+Dunkirk|Ostend|Bruges|Ghent|Antwerp|Breda|Rotterdam|The Hague|Amsterdam|Den Helder
+Lille|Ypres|Ghent|Brussels|Louvain|Liège|Aachen|Cologne
+Brussels|Namur|Liège|Maastricht|Eindhoven|Nijmegen|Arnhem|Utrecht|Amsterdam
+Mons|Charleroi|Namur|Bastogne|Trier
+Rotterdam|Utrecht|Zwolle|Leeuwarden|Groningen|Emden|Oldenburg|Bremen|Hamburg
+Breda|Eindhoven|Hasselt|Liège
+Zwolle|Enschede|Münster|Dortmund
+Arnhem|Kleve|Wesel|Duisburg|Düsseldorf|Cologne|Bonn|Koblenz|Mainz|Mannheim|Karlsruhe|Offenburg|Freiburg|Basel
+# Rhine and western Germany
+Aachen|Mönchengladbach|Düsseldorf|Essen|Dortmund|Bielefeld|Hanover|Hamburg
+Bremen|Osnabrück|Münster|Essen
+Wilhelmshaven|Oldenburg|Osnabrück|Bielefeld|Paderborn|Kassel|Göttingen|Hanover
+Cologne|Siegen|Marburg|Kassel|Fulda|Frankfurt
+Cologne|Frankfurt|Würzburg
+Marburg|Frankfurt|Wiesbaden|Koblenz|Trier|Saarlouis
+Saarbrücken|Kaiserslautern|Mannheim|Heidelberg|Stuttgart|Ulm
+Frankfurt|Heidelberg|Karlsruhe|Stuttgart|Tübingen|Konstanz|Zürich|Basel|Bern|Lausanne|Geneva
+Strasbourg|Kehl|Offenburg|Stuttgart
+Zürich|Lucerne|Bern
+# British railheads and coastal roads
+Weymouth|Portland
+Bath|Bristol|Taunton|Exeter
+Salisbury|Winchester|Southampton
+Brighton|Newhaven|Folkestone|Dover
+Winchester|Reading
+London|Maidstone|Folkestone
+London|Chelmsford|Ipswich
+Oxford|Bedford|Cambridge
+Manchester|Leeds|York|Hull
+Leeds|Sheffield
+Holyhead|Chester|Liverpool
+Chester|Shrewsbury|Birmingham
+Pembroke|Swansea|Cardiff|Gloucester
+Pembroke|Aberystwyth|Shrewsbury
+Bristol|Bath|Salisbury|Portsmouth
+Dublin|Waterford|Cork|Tralee|Limerick|Galway|Dublin
+Dublin|Limerick|Cork
+# Normandy and the Loire
+Cherbourg|Barfleur|Valognes
+Ouistreham|Caen|Falaise|Argentan|Alençon|Dreux|Paris
+Caen|Vire|Avranches|Granville|Coutances|Carentan
+Coutances|Saint-Lô|Bayeux
+Carentan|Saint-Lô|Vire|Flers|Argentan
+Flers|Domfront|Mayenne|Laval|Angers
+Avranches|Fougères|Rennes|Redon|Nantes
+Fougères|Mayenne|Alençon
+Lorient|Pontivy|Saint-Brieuc
+Tours|Saumur|Angers
+Orléans|Montargis|Sens|Troyes
+Sens|Auxerre
+Nevers|Autun|Chalon|Mâcon|Lyon
+Bourges|Vierzon|Orléans
+Vierzon|Châteauroux|Limoges|Brive|Cahors|Montauban|Toulouse
+Poitiers|Angoulême|Bordeaux
+Nantes|La Rochelle|Rochefort|Saintes|Bordeaux
+La Rochelle|Niort|Poitiers|Limoges|Périgueux|Bordeaux
+Bordeaux|Agen|Montauban
+Bordeaux|Mont-de-Marsan|Dax|Bayonne|Pau|Tarbes|Toulouse
+# Massif Central, Rhône and Alps
+Bourges|Montluçon|Clermont-Ferrand|Vichy|Moulins|Nevers
+Vichy|Roanne|Lyon|Bourg|Geneva|Lausanne|Sion
+Roanne|Saint-Étienne|Lyon|Valence|Avignon|Aix|Marseille|Toulon|Cannes|Nice|Monaco|Genoa
+Lyon|Chambéry|Annecy|Geneva
+Valence|Grenoble|Chambéry|Turin
+Grenoble|Gap|Briançon|Turin
+Aix|Gap
+Clermont-Ferrand|Millau|Béziers
+Toulouse|Albi|Rodez|Millau|Montpellier
+Toulouse|Carcassonne|Narbonne|Béziers|Montpellier|Nîmes|Arles|Marseille
+Nîmes|Avignon
+Ajaccio|Corte|Bastia
+Zürich|Lucerne|Lugano|Milan
+Zürich|Vaduz|Chur
+# Central Europe
+Hanover|Braunschweig|Magdeburg|Potsdam|Berlin|Frankfurt an der Oder|Poznań|Bydgoszcz
+Magdeburg|Stendal|Berlin|Stettin
+Berlin|Küstrin|Poznań|Leszno|Breslau
+Berlin|Cottbus|Breslau
+Hamburg|Schwerin|Neubrandenburg|Stettin
+Hamburg|Lübeck|Rostock|Neubrandenburg|Berlin
+Berlin|Wittenberg|Leipzig|Halle|Magdeburg
+Berlin|Dresden|Görlitz|Breslau
+Halle|Dessau|Wittenberg
+Leipzig|Dresden|Prague|Brno
+Prague|Reichenberg|Görlitz
+Dresden|Chemnitz|Hof|Bayreuth|Nuremberg|Augsburg|Munich
+Leipzig|Jena|Hof
+Kassel|Erfurt|Jena|Chemnitz
+Fulda|Schweinfurt|Bamberg|Nuremberg|Pilsen|Prague|Jihlava|Brno|Vienna
+Frankfurt|Würzburg|Nuremberg|Regensburg|Passau|Linz|Vienna
+Prague|Budweis|Linz|Salzburg|Munich|Landshut|Regensburg
+Ulm|Augsburg|Munich|Innsbruck|Bolzano|Trento|Verona
+Vienna|Graz|Klagenfurt|Villach|Udine
+Salzburg|Villach|Ljubljana|Zagreb|Karlovac|Bihać|Split
+Sopron|Vienna
+# Italy and Sicily
+Fiume|Ljubljana|Trieste|Udine|Venice|Padua|Verona|Brescia|Milan|Turin|Genoa
+Pola|Trieste|Fiume|Karlovac
+Milan|Piacenza|Parma|Modena|Bologna|Ravenna|Rimini|Ancona|Pescara|Foggia
+Genoa|La Spezia|Pisa|Livorno|Grosseto|Rome|Anzio
+Pisa|Florence|Siena|Viterbo|Rome
+Padua|Bologna|Florence|Arezzo|Perugia|Terni|Rome
+Rome|L’Aquila|Pescara
+Rome|Cassino|Naples|Salerno|Potenza
+Naples|Benevento|Campobasso|Foggia
+Salerno|Cosenza|Reggio Calabria
+Trapani|Palermo|Messina|Catania|Syracuse|Ragusa|Gela|Agrigento|Trapani
+Palermo|Enna|Catania
+Cagliari|Oristano|Sassari|Olbia|Nuoro|Cagliari
+# Iberia
+Toulouse|Andorra la Vella|Lleida|Tarragona
+Narbonne|Perpignan|Girona|Barcelona|Tarragona|Castellón|Valencia|Alicante|Murcia|Cartagena
+Bayonne|San Sebastián|Bilbao|Santander|Gijón|Oviedo|Lugo|La Coruña|Santiago|Vigo|Braga|Porto
+Oviedo|León|Burgos|Vitoria|Bilbao
+Ferrol|La Coruña
+León|Lugo|Orense|Vigo
+León|Zamora|Salamanca|Cáceres|Mérida|Seville
+Porto|Vila Real|Zamora
+Porto|Viseu|Guarda|Salamanca|Ávila|Madrid
+Porto|Coimbra|Lisbon|Évora|Badajoz|Mérida|Madrid|Zaragoza|Lleida|Barcelona
+Lisbon|Setúbal|Beja|Faro|Huelva|Seville|Jerez|Cádiz|Algeciras|Gibraltar
+Algeciras|Málaga|Almería|Murcia|Albacete|Madrid
+Málaga|Granada|Jaén|Ciudad Real|Toledo|Madrid|Segovia|Valladolid|Burgos|Logroño|Pamplona|San Sebastián
+Burgos|Soria|Zaragoza|Huesca
+Madrid|Cuenca|Valencia|Teruel|Zaragoza|Logroño
+Madrid|Ciudad Real|Córdoba|Seville
+Córdoba|Granada|Almería
+# North African coast, passes and ports
+Safi|Mazagan|Casablanca|Fedala|Rabat|Port Lyautey|Larache|Tangier|Tétouan|Ceuta
+Casablanca|Settat|Marrakesh|Béni Mellal|Khouribga|Casablanca
+Tétouan|Villa Sanjurjo|Nador|Melilla
+Rabat|Meknès|Fez|Taza|Oujda|Tlemcen|Sidi Bel Abbès|Oran|Mostaganem|Orléansville|Blida|Algiers|Maison Carrée|Bouira|Sétif|Constantine|Philippeville|Bône|Tabarka|Bizerte|Tunis
+Oujda|Nador
+Oran|Mascara|Saïda|Aïn Sefra
+Mascara|Tiaret|Médéa|Blida
+Médéa|Djelfa|Laghouat|Ghardaia
+Bouira|Bougie|Philippeville
+Sétif|Batna|Biskra
+Constantine|Batna|Tébessa|Kasserine|Sbeïtla|Kairouan|Sousse|Enfidaville|Tunis
+Constantine|Guelma|Bône|Béja|Medjez el Bab|Tunis
+Béja|Le Kef|Tébessa
+Kasserine|Gafsa|El Guettar|Gabès|Mareth|Medenine|Ben Gardane|Zuara|Tripoli|Homs
+Sousse|Sfax|Gabès
+Sfax|Sidi Bou Zid|Sbeïtla
+Tripoli|Azizia
+San Marino|Rimini
+Konstanz|Schaffhausen|Basel
+Middelburg|Breda
+# Regional road links
+Vienna|Bratislava|Trnava|Nitra
+Bratislava|Győr|Veszprém|Nagykanizsa|Zagreb
+Sopron|Szombathely|Nagykanizsa
+Bihać|Banja Luka
+Bari|Foggia
+Cosenza|Nicastro|Catanzaro
+Lugano|Como|Milan|Novara|Turin|Cuneo|Savona|Genoa
+Turin|Alessandria|Genoa
+Enschede|Rheine|Osnabrück|Minden|Hanover|Hildesheim|Goslar|Magdeburg
+Hamburg|Lüneburg|Celle|Hanover|Göttingen|Kassel|Fulda|Frankfurt
+Kassel|Marburg|Gießen|Frankfurt|Heidelberg|Heilbronn|Stuttgart
+Koblenz|Wetzlar|Gießen|Fulda|Eisenach|Erfurt|Suhl|Schweinfurt|Würzburg|Heilbronn
+Würzburg|Ansbach|Nuremberg
+Ulm|Memmingen|Kempten|Munich|Rosenheim|Salzburg
+Jena|Gera|Chemnitz
+Stettin|Landsberg|Küstrin|Frankfurt an der Oder|Glogau|Liegnitz|Breslau|Glatz|Pardubice|Prague
+Görlitz|Liegnitz
+Brno|Olomouc|Pardubice
+Toruń|Bydgoszcz|Gniezno|Poznań|Konin|Kalisz|Leszno
+Calais|Saint-Omer|Hazebrouck|Lille|Tournai|Brussels
+Dunkirk|Saint-Omer|Saint-Pol|Doullens|Amiens
+Boulogne|Montreuil|Saint-Pol|Arras|Lens|Lille
+Valenciennes|Douai|Lens
+Arras|Bapaume|Albert|Amiens|Péronne|Saint-Quentin
+Bapaume|Péronne|Noyon|Compiègne
+Maubeuge|Avesnes|Hirson
+Paris|Meaux|Château-Thierry|Épernay|Châlons|Vitry|Saint-Dizier|Bar-le-Duc
+Reims|Épernay
+Sedan|Stenay|Montmédy|Longwy
+Montmédy|Verdun|Saint-Mihiel|Toul|Nancy|Lunéville|Sarrebourg
+Lunéville|Saint-Dié|Gérardmer|Épinal
+Saint-Dié|Colmar
+Metz|Saint-Avold|Forbach
+Thionville|Sierck|Trier
+Lille|Courtrai|Roulers|Bruges
+Courtrai|Ghent
+Brussels|Malines|Antwerp
+Namur|Huy|Liège|Verviers|Malmedy|Bastogne
+Verviers|Spa|Marche|Bastogne|Neufchâteau|Bouillon|Sedan
+Neufchâteau|Arlon
+Namur|Marche
+Rotterdam|Delft|The Hague|Haarlem|Amsterdam|Amersfoort|Apeldoorn|Enschede
+Breda|Tilburg|Eindhoven|Venlo|Düsseldorf

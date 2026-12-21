@@ -1,0 +1,62 @@
+# kind, longitude, latitude, nominal type size, rotation, name
+country -1.17 52.45 2.4 5 United Kingdom
+country -8.11 52.75 1.9 8 Ireland
+country 2.46 47.20 4.45 -6 France
+country 4.55 50.62 1.44 4 Belgium
+country 5.9 52.42 1.25 -4 Netherlands
+country 9.93 50.95 3.84 -5 Germany
+country 7.89 46.87 1.58 -3 Switzerland
+country 15.11 49.73 1.22 -4 Bohemia & Moravia
+country 17.78 52.84 1.42 -4 Poland
+country 15.93 44.82 1.16 -6 Yugoslavia
+country 12.17 43.09 3.1 26 Italy
+country -3.6 40.13 4.22 6 Spain
+country -8.13 39.77 2.05 -77 Portugal
+country -6.23 33.63 1.96 -12 French Morocco
+country -4.61 35.2 1.02 4 Spanish Morocco
+country 2.42 34.72 3.9 3 French Algeria
+country 9.45 35.55 1.71 -10 Tunisia
+country 13.34 32.35 1.32 -2 Italian Libya
+sea -11.48 47.75 4.7 -63 Atlantic Ocean
+sea 3.19 53.07 2.88 -16 North Sea
+sea -4.63 52.7 1.38 -55 Irish Sea
+sea -2.54 49.91 2.36 -4 English Channel
+sea 1.68 51.11 .94 -46 Strait of Dover
+sea -5.23 45.21 2.85 12 Bay of Biscay
+sea -4.28 51.36 .95 -2 Bristol Channel
+sea 3.54 38.23 3.28 0 Mediterranean Sea
+sea 12.4 39.87 1.95 -12 Tyrrhenian Sea
+sea 14.74 43.48 1.39 25 Adriatic Sea
+sea -5.66 35.99 .88 0 Strait of Gibraltar
+sea 4.77 42.77 1.3 4 Gulf of Lion
+sea 11.73 36.87 1.15 -40 Strait of Sicily
+region 5.34 50.03 1.25 15 Ardennes
+region 6.3 48.84 1.19 0 Lorraine
+region 7.35 48.19 1.08 -71 Alsace
+region 8.19 48.22 1.12 -66 Black Forest
+region -2.77 48.21 1.4 1 Brittany
+region .15 48.98 1.32 6 Normandy
+region 3.87 49.05 1.27 14 Champagne
+region 4.13 47.24 1.28 0 Burgundy
+region 6.98 51.44 1.17 0 Ruhr
+region 3.10 50.93 1.09 4 Flanders
+region 12.38 48.62 1.74 0 Bavaria
+region 14.68 47.56 1.28 -4 Austria
+region 9.86 46.61 2.46 -5 Alps
+region 2.86 45.46 1.85 -14 Massif Central
+region 6.21 43.85 1.58 -12 Provence
+region -.43 44.61 1.62 5 Aquitaine
+region .63 42.71 1.98 8 Pyrenees
+region 9.03 42.08 1.08 -63 Corsica
+region 9.07 40.12 1.27 -80 Sardinia
+region 14.41 37.56 1.49 0 Sicily
+region -4.13 37.47 2.16 3 Andalusia
+region -4.75 41.48 1.81 7 Castile
+region 1.5 41.7 1.16 23 Catalonia
+region -7.19 42.89 1.27 0 Galicia
+region 2.41 39.59 1.32 -22 Balearic Islands
+region -4.12 32.73 1.86 -17 Atlas Mountains
+region 3.36 32.87 2.86 0 Sahara
+region 9.56 35.32 .87 -10 French protectorate
+country 17.66 46.95 1.35 -6 Hungary
+country 18.09 48.77 1.14 -6 Slovakia

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hex War II · Western Europe and North Africa</title>
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q6 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q18 3 12 6V20"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  </svg>
+  <header>
+    <button id="toggle" aria-label="Toggle command panel"><svg><use href="#menu"/></svg></button>
+    <button class="brand" id="home" title="Return to the atlas">
+      <svg viewBox="0 0 48 52" aria-hidden="true"><path d="M24 2L45 14V38L24 50L3 38V14Z"/>
+      <path d="M9 26h30M24 10v32M15 17l18 18M15 35l18-18" opacity=".6"/>
+      <path d="M24 9L29 27L24 42L19 27Z" fill="currentColor"/><path d="M24 26L27 27L24 38Z" fill="#203639" stroke="none"/></svg>
+      Hex War II
+    </button>
+    <span class="edition">Western theatre &nbsp; / &nbsp; 1939–1945</span>
+    <div class="search">
+      <svg><use href="#zoom"/></svg>
+      <input type="search" id="search" autocomplete="off" placeholder="Find a city…" aria-label="Find a city">
+      <div id="results" hidden></div>
+    </div>
+    <a href="Western-Europe-North-Africa-1939-5mi.jpg" download title="Download the full-resolution JPEG" aria-label="Download JPEG"><svg><use href="#download"/></svg><span>Map JPEG</span></a>
+    <button id="help" aria-label="Field manual"><svg><use href="#book"/></svg><span>Field manual</span></button>
+  </header>
+  <main>
+    <aside id="panel">
+      <section id="start">
+        <div class="kicker">1 September 1939</div>
+        <h1>Western Europe &amp; North Africa</h1>
+        <p>Play the Western Front from 1939 to 1945, or try a shorter battle.</p>
+        <h2>Campaigns</h2>
+        <div id="choices"></div>
+        <h2>Reading the map</h2>
+        <p>Gold roads connect towns. Black bridge symbols mark river crossings. Red lines follow the 1939 borders.</p>
+        <a href="preview.html" class="fitButton">Full-size print preview ↗</a>
+        <button class="fitButton" id="sheet"><svg><use href="#expand"/></svg> View full map</button>
+        <div class="scale">
+          <svg viewBox="0 0 42 46"><path d="M21 2L39 12V34L21 44L3 34V12Z"/><path d="M21 3V43M17 8L21 3L25 8M17 38L21 43L25 38"/></svg>
+          <div><strong>5 miles</strong> corner to corner<br>4.33 miles between centers</div>
+        </div>
+      </section>
+      <section id="play" hidden>
+        <button id="back">← &nbsp; Return to atlas</button>
+        <div id="brief"></div>
+        <div id="commands" hidden>
+          <div class="sideGrid">
+            <label>Allies<select id="allied" aria-label="Allied control"></select></label>
+            <label>Axis<select id="axis" aria-label="Axis control"></select></label>
+          </div>
+          <div id="runPanel">
+            <button id="runWest">Run AI</button><button id="singleWest">Step side</button>
+            <button id="phaseWest">Next phase</button><button id="finishWest">To 1945</button>
+          </div>
+          <div id="handoff"></div>
+        </div>
+        <div id="actions">
+          <button id="next">Next unit</button>
+          <button id="undo">Undo</button>
+          <button id="end">End turn <svg><use href="#arrow"/></svg></button>
+        </div>
+        <div id="simulation">
+          <h2>Automated play</h2>
+          <select id="policy" aria-label="Autoplay strategy">
+            <option value="0">Balanced</option>
+            <option value="1">Hold positions / shortest voyage</option>
+            <option value="2">No orders</option>
+          </select>
+          <button id="step">Step turn</button><button id="auto">Autoplay</button>
+        </div>
+        <div id="operational"></div>
+        <div id="reports" aria-live="polite"></div>
+        <button id="reset">Restart campaign</button>
+      </section>
+    </aside>
+    <div class="board">
+      <canvas id="map" tabindex="0" aria-label="Hex map of Western Europe and North Africa. Drag to pan and scroll to zoom."></canvas>
+      <div id="bridgeActions" role="group" aria-label="Bridge orders" hidden></div>
+      <div class="jump" id="jump">
+        <button data-place="Dunkirk">Channel</button><button data-place="Saarbrücken">Saar</button>
+        <button data-place="Berlin">Berlin</button><button data-place="Algiers">North Africa</button>
+      </div>
+      <div id="frontJump" class="jump" hidden>
+        <button data-front="front">Front</button><button data-front="Saarbrücken">Saar</button>
+        <button data-front="Bayeux">Normandy</button><button data-front="Marseille">South</button>
+        <button data-front="Cologne">Rhine</button>
+      </div>
+      <details id="key">
+        <summary>Map key</summary><div id="legend"></div>
+      </details>
+      <div class="controls">
+        <button id="focus" title="Center on theatre" aria-label="Center on theatre"><svg><use href="#target"/></svg></button>
+        <button id="all" title="Fit entire map" aria-label="Fit entire map"><svg><use href="#expand"/></svg></button>
+        <button id="plus" title="Zoom in" aria-label="Zoom in">+</button><button id="minus" title="Zoom out" aria-label="Zoom out">−</button>
+      </div>
+      <div id="moveKey" hidden></div>
+      <div id="notice" role="status" hidden></div>
+      <div id="bar"><span id="readout">Drag to pan &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Click a hex to inspect</span><span id="ruler"></span></div>
+    </div>
+  </main>
+  <dialog id="manual">
+    <form method="dialog"><button aria-label="Close field manual">×</button></form>
+    <div class="kicker">Hex War II</div>
+    <h1>Field manual</h1>
+    <p>The atlas shows generalized borders on 1 September 1939. All scenarios use this base map. The counters and objectives are fictionalized. Each hex measures 5 miles between opposite corners and 4.33 miles between adjacent centers. Only one regiment may occupy a hex. A full infantry regiment represents about 3,000 people. The three white bars group its six strength points into battalion-sized steps.</p>
+    <h2>Western Front · 1939–45</h2>
+    <p>Allies are blue, Axis red. Gray neutral armies become active on 10 May 1940. Each date has two turns, Allies first. The calendar advances in days during major offensives and longer intervals between operations. The starting armies cover their historical sectors. Counters sample their regiments and equivalent units. Reinforcements and strategic transfers follow the calendar.</p>
+    <p>Set either command to Human, Balanced, Hold or No orders. End side commits manual orders and starts the opposing computer if assigned. Run AI continues until a human turn or pause. Step side delegates a single turn, using Balanced for a human. Next phase and To 1945 simulate both computer commands. Change a selector to take over.</p>
+    <p>Supplies provide two reserve points per date. An idle, damaged counter spends one to recover one strength. Air cover contests the air track instead. An advantage of four or more adds one point to attacks. On 8 May 1945 the Allies need Paris, 14 of 20 objectives and three of the six in Germany. The Axis wins by preventing any of these.</p>
+    <h2>Defend the cities</h2>
+    <p>In the short scenarios you command the blue counters. Hold two of the three gold objectives in the Saar or the single objective at Carentan after the last enemy turn. A city changes hands when a unit enters and stays under that side’s control until retaken. Lose every objective or your entire force and the campaign ends immediately after the enemy turn. Eliminating every invader wins outright.</p>
+    <h2>Issue orders</h2>
+    <p>Select a ready blue unit. Choose a numbered hex to move or a red target to attack. Each unit gets one order per turn. Unused units recover one strength point before the computer moves. Undo reverses orders within this turn.</p>
+    <p>Infantry gets 2 movement points. Parachute and glider infantry also get 2. Cavalry, motorized infantry and armor get 3. Open ground and cities cost 1. Forests and hills cost 2. Mountains and marsh cost 3. Unbridged rivers add 3 MP. Following a connected road costs ½ per hex, including intact bridges and mountain passes. Gold cost markers indicate road routes. Blue markers with gold rims mix road and terrain steps. Blue markers with white rims indicate off-road routes. The number is the entire cost from the selected counter. Hover to see the route and road steps. Water, high peaks without a road, non-participating countries and occupied hexes block movement.</p>
+    <h2>Bridges</h2>
+    <p>Select a ready regiment on either bank. Click the red scissors on the bridge to blow it or the green + to repair it. The command panel also lists the available crossings. Each action uses one order. Undo works until you end the turn. A red hex with a broken bridge marks the blocked crossing. Neither side can move or attack across that edge.</p>
+    <p>A violet number marks an unbridged crossing. Pay the normal terrain cost plus 3 MP. Starting from the bank, infantry takes two turns to cross into a field and three to enter woods. The unit stays on the near bank until it finishes automatically. Each payment uses that turn’s order. If another unit takes the landing hex, the crossing is cancelled. A successful attack across an unbridged river also delays the advance.</p>
+    <h2>Channel build-up</h2>
+    <p>This separate November 1943 logistics exercise uses the 1939 base map. Send all three regiments from North Africa to different British ports within ten days. Select a departure in the panel, then choose its destination. One convoy may depart each day. End the turn to sail up to 68 sea steps. Start the longest journey early. Dashed lines show the remaining voyage.</p>
+    <h2>Combat</h2>
+    <p>Attacks hit one adjacent counter for 3 points. Armor adds 1, as does support from another friendly unit beside the target. Cities, forests, hills or mountains reduce damage by 1. A river reduces it by another 1. A hit always deals at least 1.</p>
+    <p>The number on each counter is its remaining strength. Surviving defenders inflict 1 point in return. An attacker advances into a cleared hex. A gray counter has already acted. Strength includes readiness and cohesion, so recovery does not imply replacing a battalion overnight.</p>
+    <h2>Formations and automated play</h2>
+    <p>Choose a formation to locate its regiments. Badges identify commands and sectors. Auto-order formation directs the highlighted friendly group without ending the turn. Blue and red arrows show recent moves and attacks. Select a blue counter and hover over a blue hex to preview the route. In a convoy, choose a regiment and a port. Step turn gives the computer the remaining orders for one turn. Autoplay repeats until you pause it or the scenario ends. Balanced reinforces open objectives and sends the longest voyages first. Hold attacks in place or sends the shortest voyage first. No orders tests passive defense.</p>
+    <h2>Map controls</h2>
+    <p>Drag or use the arrow keys to pan. Scroll, pinch or use + and − to zoom. Press F to center the theatre and Escape to clear a selection. The search accepts period names, with or without accents. Your browser saves each campaign locally when storage is available.</p>
+    <h2>Map credits</h2>
+    <p>Base geography from Natural Earth and NOAA ETOPO5. Forest terrain adapted from Stefan Kern (2021), <a href="https://www.fdr.uni-hamburg.de/record/8561">MODIS forest and vegetation cover</a>, Universität Hamburg, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </dialog>
+  <script src="core-wasm.js"></script><script src="board.js"></script><script src="grid.js"></script><script src="atlas.js"></script>
+  <script src="key.js"></script><script src="campaign.js"></script><script src="game.js"></script>
+</body>
+</html>

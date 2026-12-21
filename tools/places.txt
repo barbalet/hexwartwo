@@ -1,0 +1,60 @@
+# State, Natural Earth code, sites. * capital, + major city.
+# = period or English name. @lon,lat adds a site.
+GBR GBR *London|+Cardiff|+Bristol@-2.58,51.45|Oxford|Plymouth|+Portsmouth|+Dover|Norwich|+Birmingham|Swansea@-3.94,51.62|Southampton@-1.4,50.9|Sheffield@-1.46,53.38|Brighton|Nottingham|Cambridge|Ipswich|Exeter|Hull@-0.34,53.74|Leicester@-1.13,52.64|Coventry|Bournemouth@-1.88,50.72|Canterbury@1.08,51.28|Reading@-.97,51.46|Portland@-2.45,50.55|Falmouth@-5.07,50.15|Gloucester@-2.24,51.86|+Liverpool|+Manchester|Stoke|Lincoln@-.54,53.23|Harwich@1.28,51.94|Peterborough|Worcester@-2.22,52.19|Northampton@-.9,52.24
+FRA FRA *Paris|+Brest|+Lille|+Strasbourg|+Cherbourg|Caen|+Le Havre|Rennes|+Nantes|Lorient|Tours|Orléans|Le Mans|Amiens|+Rouen|+Calais|+Dunkirk@2.38,51.04|Reims|+Metz|Nancy|Sedan@4.94,49.7|Verdun@5.38,49.16|Dijon|Dieppe|Mulhouse|Troyes|Bourges|Auxerre|Saint-Malo@-2.02,48.65|Saint-Nazaire@-2.21,47.28|Angers@-.55,47.47|Quimper@-4.1,48.0|Saint-Brieuc@-2.76,48.51|Vannes@-2.76,47.65|Avranches@-1.36,48.68|Falaise@-.2,48.89|Saint-Lô@-1.09,49.12|Alençon@.09,48.43|Lisieux@.23,49.15|Évreux@1.15,49.02|Mantes@1.72,48.99|Beauvais@2.08,49.43|Chartres@1.49,48.45|Fontainebleau@2.7,48.4|Châlons@4.37,48.96|Meaux@2.88,48.96|Compiègne@2.83,49.42|Soissons@3.33,49.38|Laon@3.62,49.56|Saint-Quentin@3.29,49.85|Cambrai@3.23,50.18|Arras@2.78,50.29|Abbeville@1.83,50.1|Boulogne@1.61,50.73|Valenciennes@3.52,50.36|Maubeuge@3.97,50.28|Hirson@4.08,49.92|Charleville@4.72,49.76|Rethel@4.36,49.51|Longwy@5.77,49.52|Thionville@6.16,49.36|Forbach@6.9,49.18|Sarreguemines@7.07,49.11|Bitche@7.43,49.05|Wissembourg@7.95,49.04|Haguenau@7.79,48.82|Saverne@7.36,48.74|Sarrebourg@7.06,48.74|Colmar@7.36,48.08|Épinal@6.45,48.17|Belfort@6.86,47.64|Besançon@6.02,47.24|Vesoul@6.16,47.62|Langres@5.33,47.86|Chaumont@5.14,48.11|Bar-le-Duc@5.16,48.77|Saint-Dizier@4.95,48.64|Nevers|Poitiers@.34,46.58|Châteauroux@1.69,46.81|Chalon@4.85,46.78|Blois@1.33,47.59
+BEL BEL *Brussels|+Antwerpen=Antwerp|+Liège@5.58,50.64|Ghent@3.72,51.05|Bastogne@5.72,50|Namur|Charleroi|Brugge=Bruges|Ostend@2.92,51.23|Ypres@2.89,50.85|Mons@3.95,50.45|Dinant@4.91,50.26|Hasselt@5.34,50.93|Louvain@4.7,50.88|Arlon@5.82,49.68
+LUX LUX *Luxembourg
+NLD NLD *Amsterdam|+Rotterdam|Groningen|Arnhem@5.91,51.98|Eindhoven@5.48,51.44|The Hague|Utrecht|Nijmegen@5.85,51.84|Breda@4.77,51.59|Maastricht@5.69,50.85|Leeuwarden|Zwolle@6.09,52.51|Middelburg@3.61,51.5|Den Helder@4.76,52.96|Enschede@6.9,52.22
+DEU DEU +Hamburg|+Cologne|+Frankfurt|+Stuttgart|Bremen|Hanover|+Saarbrücken|Dortmund@7.47,51.51|+Essen@7.01,51.46|Aachen@6.08,50.77|Koblenz|Mannheim|Freiburg|Würzburg|Wilhelmshaven@8.14,53.53|Kassel@9.49,51.32|Bonn|Münster|+Düsseldorf|Ulm|Wiesbaden|Osnabrück|Göttingen|Emden@7.21,53.36|Oldenburg@8.21,53.14|Bielefeld@8.53,52.03|Paderborn@8.76,51.72|Duisburg@6.76,51.43|Wesel@6.62,51.66|Kleve@6.13,51.79|Mönchengladbach@6.44,51.18|Siegen@8.02,50.88|Trier@6.64,49.75|Saarlouis@6.75,49.31|Pirmasens@7.61,49.2|Kaiserslautern@7.77,49.44|Mainz@8.27,50.0|Heidelberg@8.69,49.41|Karlsruhe@8.40,49.01|Kehl@7.82,48.57|Offenburg@7.94,48.47|Konstanz@9.18,47.66|Tübingen@9.06,48.52|Fulda@9.68,50.55|Marburg@8.77,50.81
+CHE CHE *Bern|Geneva|Zürich|Basel|Lausanne|Lucerne@8.31,47.05|Schaffhausen@8.64,47.7
+IRL IRL *Dublin|+Cork|Galway|Limerick|Waterford@-7.11,52.26|Tralee@-9.7,52.27
+PRT PRT *Lisbon|+Porto|Coimbra|Faro|Évora@-7.91,38.57
+ESP ESP *Madrid|+Barcelona|+Valencia|+Seville|+Bilbao|Santander|Burgos|La Coruña|Vigo|Zaragoza|Málaga|Cádiz|Alicante|Cartagena|Oviedo|Palma|Granada@-3.6,37.18|Badajoz|Córdoba|Salamanca|Valladolid|Pamplona|Toledo
+GIB GIB +Gibraltar
+FRA FRA +Marseille|+Lyon|+Bordeaux|+Toulouse|La Rochelle|Limoges|Vichy|Clermont-Ferrand@3.09,45.78|Grenoble|Montpellier|Nice|Toulon|Bayonne@-1.48,43.49|Ajaccio|Bastia|Perpignan@2.89,42.7
+DEU DEU *Berlin|+Munich|+Dresden|+Leipzig|Nürnberg=Nuremberg|Magdeburg|Erfurt@11.03,50.98|Regensburg|Lübeck
+DEU AUT +Vienna|Linz|Salzburg|Innsbruck|Klagenfurt
+BOH CZE +Prague|Pizen=Pilsen|Brno
+DEU CZE Reichenberg@15.06,50.77
+YUG SVN Ljubljana
+ITA HRV Pula=Pola|Fiume@14.44,45.32
+ITA ITA *Rome|+Milan|+Turin|+Genoa|+Venice|+Florence|+Naples|+Palermo|+Trieste|Bologna|Verona|Trento|Bolzano|Pisa|Ancona|Perugia|Pescara|Salerno|Foggia|Messina|Catania|Siracusa=Syracuse|Cagliari|Sassari|Reggio Calabria@15.65,38.1
+MLT MLT +Valletta
+TUN TUN +Tunis|Bizerte|Sfax|Gabès|Gafsa|Qasserine=Kasserine|Sousse|Mareth@10.29,33.62
+DZA DZA +Algiers|+Oran|Constantine|Annaba=Bône|Tébessa|Biskra|Sétif|Bougie@5.07,36.75|Ghardaia|Laghouat
+MAR MAR +Casablanca|+Rabat|Fez|Marrakesh|Oujda|Safi
+TAN MAR Tangier
+GBR GBR Penzance|Leeds|York@-1.08,53.96|Chester@-2.89,53.19|Shrewsbury@-2.75,52.71|Saltash@-4.22,50.41|Taunton@-3.1,51.02|Winchester@-1.31,51.06|Newhaven@.05,50.8|Weymouth@-2.46,50.61|Folkestone@1.17,51.08|Maidstone@.52,51.27|Chelmsford@.47,51.74|Bedford@-.46,52.14|Bath@-2.36,51.38|Salisbury@-1.8,51.07|Aberystwyth@-4.08,52.42|Pembroke@-4.91,51.68|Holyhead@-4.63,53.31
+GGY GGY St Peter Port@-2.54,49.45
+JEY JEY St Helier@-2.11,49.19
+FRA FRA Bayeux@-.7,49.27|Carentan@-1.24,49.3|Coutances@-1.44,49.05|Granville@-1.59,48.84|Ouistreham@-.25,49.28|Pont-l’Évêque@.18,49.29|Bernay@.6,49.09|Argentan@-.02,48.74|Vire@-.89,48.84|Flers@-.56,48.75|Domfront@-.64,48.59|Fougères@-1.19,48.35|Laval@-.77,48.07|Mayenne@-.62,48.3|Dreux@1.37,48.74|Barfleur@-1.27,49.67|Valognes@-1.47,49.51|Morlaix@-3.83,48.58|Guingamp@-3.15,48.56|Pontivy@-2.96,48.07|Redon@-2.08,47.65
+FRA FRA Montargis@2.73,48|Sens@3.28,48.2|Vierzon@2.06,47.22|Saumur@-.08,47.26|Niort@-.46,46.32|Saintes@-.63,45.74|Angoulême@.15,45.65|Périgueux@.72,45.19|Brive@1.53,45.16|Rochefort@-.96,45.94|Montluçon@2.6,46.34|Moulins@3.33,46.57|Autun@4.3,46.95|Roanne@4.07,46.04|Saint-Étienne@4.39,45.44|Mâcon@4.83,46.31|Bourg@5.22,46.2|Chambéry@5.92,45.56|Annecy@6.13,45.9|Valence@4.89,44.93|Avignon@4.81,43.95|Arles@4.63,43.68|Nîmes@4.36,43.84|Béziers@3.22,43.34|Narbonne@3,43.18|Carcassonne@2.35,43.21|Agen@.62,44.2|Cahors@1.44,44.45|Montauban@1.35,44.02|Albi@2.15,43.93|Rodez@2.58,44.35|Millau@3.08,44.1|Mont-de-Marsan@-.5,43.89|Pau@-.37,43.29|Tarbes@.08,43.23|Dax@-1.05,43.71|Briançon@6.64,44.9|Gap@6.08,44.56|Cannes@7.01,43.55|Aix@5.45,43.53|Corte@9.15,42.31
+DEU DEU Braunschweig@10.52,52.26|Potsdam@13.06,52.4|Stendal@11.86,52.6|Wittenberg@12.65,51.87|Halle@11.97,51.48|Dessau@12.24,51.83|Chemnitz@12.92,50.83|Jena@11.59,50.93|Hof@11.91,50.32|Bayreuth@11.58,49.95|Bamberg@10.89,49.89|Augsburg@10.89,48.37|Passau@13.43,48.57|Landshut@12.14,48.54|Schweinfurt@10.23,50.05|Rostock@12.14,54.08|Neubrandenburg@13.27,53.56|Schwerin@11.42,53.63|Stettin@14.55,53.43|Frankfurt an der Oder@14.55,52.35|Cottbus@14.33,51.76|Görlitz@14.99,51.16|Breslau@17.04,51.11|Küstrin@14.65,52.59|Villach@13.85,46.61|Graz@15.44,47.07
+POL POL Poznań@16.92,52.4|Bydgoszcz@18,53.12|Leszno@16.58,51.84
+BOH CZE Budweis@14.47,48.97|Jihlava@15.59,49.4
+YUG HRV Zagreb@15.97,45.81|Split@16.43,43.51|Karlovac@15.56,45.49
+YUG BIH Bihać@15.87,44.81
+HUN HUN Sopron@16.59,47.68
+ITA ITA Parma@10.33,44.8|Modena@10.93,44.65|Piacenza@9.69,45.05|Brescia@10.21,45.54|Padua@11.88,45.4|Udine@13.23,46.06|Ravenna@12.2,44.42|Rimini@12.56,44.06|La Spezia@9.83,44.1|Livorno@10.31,43.55|Grosseto@11.11,42.76|Siena@11.33,43.32|Arezzo@11.88,43.46|Terni@12.65,42.56|Viterbo@12.11,42.42|Anzio@12.62,41.45|Cassino@13.83,41.49|Campobasso@14.66,41.56|L’Aquila@13.4,42.35|Benevento@14.78,41.13|Potenza@15.81,40.64|Cosenza@16.25,39.3|Trapani@12.51,38.02|Gela@14.25,37.07|Agrigento@13.59,37.31|Enna@14.28,37.56|Ragusa@14.73,36.92|Olbia@9.5,40.93|Oristano@8.59,39.9|Nuoro@9.33,40.32
+MCO MCO Monaco@7.42,43.73
+AND AND Andorra la Vella@1.52,42.51
+LIE LIE Vaduz@9.52,47.14
+SMR SMR San Marino@12.45,43.94
+CHE CHE Lugano@8.95,46|Chur@9.53,46.85|Sion@7.36,46.23
+ESP ESP Melilla@-2.94,35.29|Ceuta@-5.31,35.89|San Sebastián@-1.98,43.32|Vitoria@-2.68,42.85|Logroño@-2.45,42.46|Huesca@-.41,42.14|Lleida@.62,41.61|Girona@2.82,41.98|Tarragona@1.25,41.12|Castellón@-.04,39.99|Teruel@-1.11,40.35|Cuenca@-2.13,40.07|Soria@-2.47,41.76|Segovia@-4.11,40.95|Ávila@-4.7,40.66|León@-5.57,42.6|Lugo@-7.56,43.01|Santiago@-8.54,42.88|Orense@-7.86,42.34|Gijón@-5.66,43.55|Ferrol@-8.23,43.48|Zamora@-5.74,41.5|Cáceres@-6.37,39.48|Mérida@-6.34,38.92|Ciudad Real@-3.93,38.98|Albacete@-1.86,38.99|Murcia@-1.13,37.98|Almería@-2.46,36.84|Jaén@-3.79,37.78|Huelva@-6.94,37.26|Jerez@-6.14,36.68|Algeciras@-5.45,36.13|Ibiza@1.44,38.91|Mahón@4.26,39.89
+PRT PRT Braga@-8.43,41.55|Viseu@-7.91,40.66|Guarda@-7.26,40.54|Beja@-7.86,38.02|Setúbal@-8.89,38.52|Vila Real@-7.74,41.3
+TUN TUN Medjez el Bab@9.61,36.65|Béja@9.18,36.73|Le Kef@8.71,36.18|Kairouan@10.1,35.68|Sidi Bou Zid@9.48,35.04|Sbeïtla@9.12,35.23|Enfidaville@10.38,36.14|Medenine@10.5,33.35|Ben Gardane@11.22,33.14|Tabarka@8.76,36.95|El Guettar@8.96,34.34
+DZA DZA Tlemcen@-1.316,34.88|Sidi Bel Abbès@-.63,35.19|Mostaganem@.09,35.93|Orléansville@1.33,36.16|Blida@2.83,36.47|Médéa@2.75,36.27|Bouira@3.9,36.37|Djelfa@3.25,34.67|Batna@6.18,35.56|Philippeville@6.91,36.88|Guelma@7.43,36.46|Maison Carrée@3.13,36.72|Mascara@.14,35.4|Saïda@.15,34.83|Tiaret@1.32,35.37|Aïn Sefra@-.58,32.75
+MAR MAR Meknès@-5.55,33.89|Port Lyautey@-6.58,34.26|Fedala@-7.39,33.69|Mazagan@-8.5,33.24|Khouribga@-6.91,32.88|Taza@-4.01,34.21|Béni Mellal@-6.36,32.34|Settat@-7.62,33
+SRM MAR Tétouan@-5.37,35.57|Larache@-6.16,35.19|Villa Sanjurjo@-3.93,35.24|Nador@-2.93,35.17
+LBY LBY +Tripoli|Zuara@12.08,32.93|Homs@14.26,32.65|Azizia@13.02,32.53
+SVK SVK *Bratislava|Trnava@17.58,48.38|Nitra@18.09,48.31
+HUN HUN Győr@17.64,47.68|Szombathely@16.62,47.23|Veszprém@17.91,47.1|Nagykanizsa@16.99,46.46
+YUG BIH Banja Luka@17.19,44.77
+ITA ITA Bari@16.87,41.12|Catanzaro@16.59,38.9|Nicastro@16.32,38.92|Como@9.08,45.81|Novara@8.62,45.45|Alessandria@8.62,44.91|Cuneo@7.55,44.38|Savona@8.47,44.31
+DEU DEU Rheine@7.44,52.28|Gießen@8.68,50.58|Wetzlar@8.51,50.56|Hildesheim@9.95,52.15|Lüneburg@10.41,53.25|Celle@10.08,52.62|Minden@8.92,52.29|Goslar@10.43,51.91|Heilbronn@9.22,49.14|Ansbach@10.57,49.3|Memmingen@10.18,47.98|Kempten@10.32,47.73|Rosenheim@12.13,47.86|Suhl@10.7,50.61|Gera@12.08,50.88|Eisenach@10.32,50.98|Landsberg@15.24,52.73|Glogau@16.08,51.66|Liegnitz@16.16,51.21|Glatz@16.65,50.43
+POL POL Gniezno@17.59,52.54|Kalisz@18.09,51.76|Konin@18.25,52.22|Toruń@18.61,53.01
+BOH CZE Olomouc@17.25,49.6|Pardubice@15.78,50.04
+FRA FRA Saint-Omer@2.26,50.75|Hazebrouck@2.54,50.72|Douai@3.08,50.37|Lens@2.83,50.43|Avesnes@3.93,50.12|Saint-Pol@2.34,50.38|Montreuil@1.76,50.46|Péronne@2.93,49.93|Bapaume@2.85,50.1|Albert@2.65,50|Noyon@3,49.58|Doullens@2.34,50.16|Château-Thierry@3.4,49.05|Vitry@4.58,48.72|Épernay@3.96,49.04|Montmédy@5.37,49.52|Stenay@5.19,49.49|Toul@5.89,48.67|Saint-Mihiel@5.54,48.89|Lunéville@6.5,48.59|Saint-Dié@6.95,48.29|Gérardmer@6.88,48.07|Saint-Avold@6.71,49.1|Sierck@6.36,49.44
+BEL BEL Tournai@3.39,50.61|Courtrai@3.26,50.83|Roulers@3.12,50.95|Malines@4.48,51.03|Huy@5.24,50.52|Verviers@5.86,50.59|Spa@5.86,50.49|Malmedy@6.03,50.43|Marche@5.34,50.23|Neufchâteau@5.43,49.84|Bouillon@5.07,49.79
+NLD NLD Delft@4.36,52.01|Haarlem@4.63,52.38|Amersfoort@5.39,52.15|Apeldoorn@5.96,52.21|Tilburg@5.08,51.56|Venlo@6.17,51.37

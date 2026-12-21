@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Full-size map · Western Europe and North Africa</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:flex;flex-direction:column;height:100dvh;background:#193236;color:#fff5db;font:14px Arial,sans-serif}
+header,nav,footer{display:flex;align-items:center;gap:16px}
+header{padding:14px 20px;flex-wrap:wrap;border-bottom:2px solid #cfa564}
+strong{font:700 21px Georgia,serif}
+nav{flex-wrap:wrap;gap:8px}
+input,a,button{font:600 13px Arial,sans-serif;color:inherit;text-decoration:none}
+a{color:#f7ce85}
+button,input{cursor:pointer;background:#fff1;border:1px solid #fff3;border-radius:4px;padding:8px 10px}
+input{cursor:text;width:162px;color:#193236;background:#fff8e4}
+button:hover,button:focus{color:#193236;background:#f7ce85}
+#window{flex:1;min-height:0;overflow:scroll;cursor:grab;overscroll-behavior:none;touch-action:none}
+#window:active{cursor:grabbing}
+#sheet{position:relative}
+canvas{position:sticky;display:block;left:0;top:0}
+footer{font-size:13px;padding:10px 17px;gap:10px;justify-content:space-between}
+b{color:#ffd98e}
+@media(max-width:850px){header{padding:9px;gap:9px}strong{font-size:16px}nav{gap:4px}input{width:126px}button,input{font-size:12px;padding:6px}footer{font-size:11px}footer span{display:none}}
+#symbols{position:fixed;right:22px;bottom:54px;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff9ec;color:#193236;padding:16px;border-radius:5px;box-shadow:0 3px 10px #19323640;border:1px solid #bcae91;font:14px Arial}
+#symbols[hidden]{display:none}
+#symbols div{display:flex;align-items:center;gap:7px}
+#symbols canvas{width:27px;height:27px}
+</style>
+</head>
+<body>
+<header>
+  <strong>Western Europe &amp; North Africa</strong>
+  <nav aria-label="Jump to location">
+    <input type="search" placeholder="Find a city…" list="places" aria-label="Find a city">
+    <datalist id="places"></datalist>
+    <button data-site="Dunkirk">Channel</button>
+    <button data-site="Saarbrücken">Saar</button>
+    <button data-site="Berlin">Berlin</button>
+    <button data-site="Gibraltar">Gibraltar</button>
+    <button data-site="Tunis">Tunis</button>
+    <button id="legend" aria-expanded="false" aria-controls="symbols">Map key</button>
+  </nav>
+  <a href="Western-Europe-North-Africa-1939-5mi.jpg" download>Save JPEG ↓</a>
+  <a href="index.html">Play</a>
+</header>
+<div id="window" tabindex="0" aria-label="Map at actual size. Drag or scroll to move.">
+  <div id="sheet"><canvas aria-label="Map of Western Europe and North Africa, 1 September 1939"></canvas></div>
+</div>
+<aside id="symbols" hidden></aside>
+<footer><b>100% &nbsp;·&nbsp; 19,840 × 21,888 px</b><span>Drag or scroll to pan &nbsp; / &nbsp; 1 September 1939</span>5 miles corner to corner</footer>
+<script src="core-wasm.js"></script><script src="board.js"></script><script src="grid.js"></script><script src="atlas.js"></script><script src="key.js"></script><script src="tools/sheet.js"></script>
+<script>
+'use strict';
+// Use the original print renderer for each viewport. Only visible pixels need memory.
+const pane=document.getElementById('window'),canvas=document.querySelector('canvas');
+const sheet=document.getElementById('sheet'),ctx=canvas.getContext('2d',{alpha:false});
+const R=32,W=R*Sheet.w,H=R*Sheet.h;
+sheet.style.width=W+'px';sheet.style.height=H+'px';
+let queued=false,drag;
+function draw(){
+  if(queued)return;
+  queued=true;
+  requestAnimationFrame(()=>{
+    queued=false;
+    if(canvas.width!==pane.clientWidth)canvas.width=pane.clientWidth;
+    if(canvas.height!==pane.clientHeight)canvas.height=pane.clientHeight;
+    Sheet.draw(ctx,R,Math.round(pane.scrollLeft),Math.round(pane.scrollTop),canvas.width,canvas.height);
+  });
+}
+function center(x,y){pane.scrollTo(Math.round(x-pane.clientWidth/2),Math.round(y-pane.clientHeight/2));draw();}
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const input=document.querySelector('input'),places=document.getElementById('places');
+for(const [,name] of BOARD.cities)places.append(new Option(name,name));
+function go(name){
+  const loc=BOARD.cities.find(c=>fold(c[1])===fold(name));
+  if(!loc)return;
+  center(R*(Sheet.dx+Grid.x(loc[0])),R*(Sheet.dy+Grid.y(loc[0])));
+  input.value='';input.placeholder=loc[1];pane.focus({preventScroll:true});
+}
+input.onchange=()=>go(input.value);
+input.onkeydown=e=>{if(e.key==='Enter')go(input.value);};
+document.querySelectorAll('[data-site]').forEach(b=>b.onclick=()=>go(b.dataset.site));
+const key=document.getElementById('legend'),symbols=document.getElementById('symbols');
+drawMapKey(symbols,false);
+key.onclick=()=>{
+  symbols.hidden=!symbols.hidden;
+  key.setAttribute('aria-expanded',String(!symbols.hidden));
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!symbols.hidden)key.click();});
+pane.onpointerdown=e=>{
+  if(e.button||e.offsetX>=pane.clientWidth||e.offsetY>=pane.clientHeight)return;
+  drag=[e.clientX+pane.scrollLeft,e.clientY+pane.scrollTop];pane.setPointerCapture(e.pointerId);
+};
+pane.onpointermove=e=>{if(drag)pane.scrollTo(drag[0]-e.clientX,drag[1]-e.clientY);};
+pane.onlostpointercapture=pane.onpointercancel=pane.onpointerup=()=>drag=null;
+pane.onscroll=draw;
+new ResizeObserver(draw).observe(pane);
+go('Saarbrücken');
+</script>
+</body>
+</html>
