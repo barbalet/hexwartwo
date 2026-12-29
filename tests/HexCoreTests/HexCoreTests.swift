@@ -5,6 +5,30 @@ import XCTest
 @testable import HexWar
 
 final class HexCoreTests: XCTestCase {
+  @MainActor
+  func testLinkedBattles() {
+    let s = Session(persist: false)
+    s.start(-1)
+    XCTAssertTrue(s.scene.series && s.automatic)
+    XCTAssertEqual(s.battle, 0)
+    s.nextBattle()
+    XCTAssertTrue(s.units.contains { $0.survived == 1 })
+    let before = hw_digest(s.game)
+    s.advance(auto: true)
+    s.replayBattle()
+    XCTAssertEqual(hw_digest(s.game), before)
+    s.seekBattle(1, watch: false)
+    XCTAssertEqual(hw_digest(s.game), before)
+    s.seekBattle(19, watch: true)
+    s.nextBattle()
+    XCTAssertEqual(s.battle, 20)
+    XCTAssertTrue(s.units.allSatisfy { $0.survived == 0 && $0.maximum == 6 })
+    s.seekBattle(hw_battles() - 1, watch: true)
+    s.nextBattle()
+    XCTAssertTrue(s.atEnd && !s.automatic)
+    s.start(0, fresh: true)
+    XCTAssertFalse(s.scene.series)
+  }
   func testGrid() {
     XCTAssertEqual(Board.bridges.count, 426)
     XCTAssertEqual(Board.towns.count, 644)

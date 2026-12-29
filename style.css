@@ -161,3 +161,31 @@ dialog button{position:absolute;top:12px;right:15px;width:35px;height:35px;font-
 #moveKey i:nth-of-type(2){border:2px solid #ffce62}
 #moveKey i.ford{background:#684587;border:1px solid #fff6dd}
 #moveKey{max-width:calc(100% - 12px);width:max-content;white-space:normal}
+
+/* Linked campaign viewer */
+#watchBattles{background:var(--navy);color:var(--paper);border-color:var(--navy)}
+#watchBattles:hover{background:#284c4c}
+#watchBattles .date,#watchBattles b{color:var(--gold)}
+#series select{width:100%;font-size:13px;margin-top:7px;background:#fffaf0;border:1px solid #b9ab90;border-radius:4px;padding:8px;color:var(--ink)}
+#series #operation{font-weight:650}
+#series .turn{margin:12px 0 8px}
+#series p{font-size:13px}
+#playback{display:grid;grid-template-columns:1fr .85fr 1fr;gap:6px}
+#playback button,#series #pace{border:1px solid #b9ab90;border-radius:4px;padding:8px 3px;font-size:13px;margin:0}
+#playback button:enabled:hover{border-color:var(--ink)}
+#playback #runBattles{background:var(--navy);color:white;border:none}
+#playback #runBattles.running{background:var(--red)}
+#nextBattle{grid-column:span 2}
+.battleTeams{display:grid;grid-template-columns:1fr 1fr;background:#fffbef;margin:14px 0 6px;border-radius:4px}
+.battleTeams>div{padding:8px 7px;color:#14527c;border-top:3px solid;border-radius:2px;font-size:12px}
+.battleTeams>div+div,#service .axis{color:var(--red)}
+.battleTeams b,.battleTeams small{display:block;font-size:12px}
+.battleTeams strong{font:700 26px Georgia,serif}
+.battleRecord{color:var(--muted);font-size:12px}
+#survivors summary{margin-top:12px;font-weight:650;cursor:pointer}
+#service button{width:100%;padding:4px 0;font-size:12px;color:#14527c;justify-content:space-between}
+#service small{font-size:11px;color:var(--ink);white-space:nowrap}
+.outcome{background:#edd8a2;color:#352a19;margin:0 0 10px;padding:7px;font-weight:bold}
+#watchBar{position:absolute;z-index:2;top:13px;left:12px;display:flex;align-items:center;gap:14px;background:var(--navy);color:var(--paper);border-radius:5px;padding:6px 7px 6px 12px;box-shadow:0 2px 9px #0003;font-size:13px;font-weight:600;max-width:calc(100% - 90px)}
+#quickPause{padding:5px 9px;border-radius:3px;background:var(--gold);color:var(--navy)}
+@media(max-width:740px){#watchBar{top:6px;left:6px;max-width:calc(100% - 12px);font-size:12px}}

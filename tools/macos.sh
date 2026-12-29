@@ -6,7 +6,7 @@ app="dist/Hex War II.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" .build/HexWar.iconset
 cp "$bin/HexWar" "$app/Contents/MacOS/HexWar"
 cp "$bin/hexsim" dist/hexsim
-cp README.md WESTERN.md LICENSE "$app/Contents/Resources/"
+cp README.md WESTERN.md BATTLES.md LICENSE "$app/Contents/Resources/"
 swift -module-cache-path "$PWD/.build/icon-cache" tools/AppIcon.swift .build/HexWar.iconset
 iconutil -c icns .build/HexWar.iconset -o "$app/Contents/Resources/HexWar.icns"
 cat > "$app/Contents/Info.plist" <<'PLIST'

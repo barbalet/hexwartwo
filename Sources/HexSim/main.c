@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "Trace.h"
+#include "Battles.h"
 
 static const char *policies[] = {"balanced", "hold", "passive"};
 
@@ -66,6 +67,21 @@ static int simulate(HWGame *g, int scenario, int allies, int axis, int repeat, i
 }
 
 int main(int argc, char **argv) {
+    if (argc > 1 && !strcmp(argv[1], "battles")) {
+        const char *mode = argc > 2 ? argv[2] : "linked";
+        int m = !strcmp(mode, "linked") ? 0 : !strcmp(mode, "fresh") ? 1 : !strcmp(mode, "hold") ? 2
+                                           : !strcmp(mode, "report") ? 3 : -1;
+        if (argc > 3 || m < 0) {
+            fprintf(stderr, "Usage: hexsim battles [linked|fresh|hold|report]\n");
+            return 2;
+        }
+        HWGame *game = hw_create();
+        if (!game)
+            return 1;
+        int error = m == 3 ? battle_report(game) : battle_test(game, m, NULL);
+        hw_destroy(game);
+        return error;
+    }
     const char *scenario = argc > 1 ? argv[1] : "all", *policy = argc > 2 ? argv[2] : "all";
     int detailed = !strcmp(scenario, "west"), runs = 0;
     int trace = detailed && !strcmp(policy, "trace");

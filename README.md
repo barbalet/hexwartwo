@@ -2,6 +2,10 @@
 
 A turn-based regimental game on a five-mile hex map of Western Europe and North Africa. The macOS app, offline browser game and command-line simulator use the same C11 rules.
 
+**[Watch 400 linked engagements](dist/HexWar-Battles.html)** · [Pick a battle from the AI results](dist/HexWar-Results.html) · [Campaign rules and playtest findings](BATTLES.md)
+
+Choose **Watch battles** on Mac or **Watch 400 battles** in the browser. Each of 20 independent campaigns carries survivors, damage and experience across 20 engagements. Pause to give orders, step a side or replay the current battle. The linked series uses simulated missions around historical locations and is separate from the grand campaign.
+
 ## Start playing
 
 * **Mac** — Open `dist/Hex War II.app` or unpack `dist/HexWar-macOS.zip`. The local build targets Apple silicon, macOS 14 or later and Metal. It is ad hoc signed and has no Apple notarization.
@@ -75,6 +79,7 @@ The generated map data are included. Normal builds need no geography downloads. 
 | `make mac` | Xcode with Swift 5.9 or later, the macOS SDK and Metal. Builds the app, ZIP and simulator in `dist/`. The Swift package can also be opened in Xcode. |
 | `make sim` | Any C11 compiler. Builds `.build/hexsim` without Apple frameworks. |
 | `make playtest` | Builds the C simulator and writes `dist/playtests.csv`. |
+| `make battles` | Builds the offline viewer, runs all 400 engagements under three conditions and creates the results page, CSVs and portable ZIP. |
 | `make history` | Runs both sides on Balanced and records turns, changes of control, pending river crossings and objective occupancy under `dist/history/`. |
 | `make check` | Native C tests with address and undefined behavior sanitizers. Covers map topology, river delays, bridge orders, undo and 304 mixed games. |
 | `make test` | Native checks plus Swift and Metal tests. The renderer test skips when Metal is unavailable. |

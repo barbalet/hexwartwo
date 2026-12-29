@@ -42,11 +42,14 @@ static void module(void) {
     close_file(in);
     close_file(out);
 }
-int main(void) {
-    module();
-    FILE *in = open_file("index.html", "r"), *out = open_file("dist/HexWar-Web.html", "w");
+static int bundle(const char *path, int watch) {
+    FILE *in = open_file("index.html", "r"), *out = open_file(path, "w");
     char line[16384];
     while (fgets(line, sizeof line, in)) {
+        if (watch && strstr(line, "<body>")) {
+            fputs("<body data-watch>\n", out);
+            continue;
+        }
         if (strstr(line, "<a href=\"Western-Europe-") || strstr(line, "<a href=\"preview.html\""))
             continue;
         if (strstr(line, "<link href=\"style.css\"")) {
@@ -77,4 +80,8 @@ int main(void) {
     close_file(in);
     close_file(out);
     return 0;
+}
+int main(void) {
+    module();
+    return bundle("dist/HexWar-Web.html", 0) || bundle("dist/HexWar-Battles.html", 1);
 }

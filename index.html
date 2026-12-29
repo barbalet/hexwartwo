@@ -40,6 +40,8 @@
         <h1>Western Europe &amp; North Africa</h1>
         <p>Play the Western Front from 1939 to 1945, or try a shorter battle.</p>
         <h2>Campaigns</h2>
+        <button id="watchBattles" class="scenario"><span class="date">AI vs AI · 20 campaigns</span>
+          <strong>Watch 400 battles</strong><b id="watchEntry">Play the series →</b></button>
         <div id="choices"></div>
         <h2>Reading the map</h2>
         <p>Gold roads connect towns. Black bridge symbols mark river crossings. Red lines follow the 1939 borders.</p>
@@ -52,6 +54,24 @@
       </section>
       <section id="play" hidden>
         <button id="back">← &nbsp; Return to atlas</button>
+        <div id="series" hidden>
+          <div class="kicker" id="battleIndex"></div>
+          <select id="operation" aria-label="Select campaign"></select>
+          <select id="engagement" aria-label="Select engagement"></select>
+          <div id="battleStatus"></div>
+          <div id="playback">
+            <button id="runBattles">Watch</button>
+            <select id="pace" aria-label="Playback speed">
+              <option value="1600">½×</option><option value="800" selected>1×</option>
+              <option value="400">2×</option><option value="160">5×</option><option value="80">10×</option>
+            </select>
+            <button id="battleStep">Step side</button>
+            <button id="replayBattle">Replay</button>
+            <button id="nextBattle">Next battle →</button>
+          </div>
+          <div id="battleStats"></div>
+          <details id="survivors"><summary>Regiment records</summary><div id="service"></div></details>
+        </div>
         <div id="brief"></div>
         <div id="commands" hidden>
           <div class="sideGrid">
@@ -84,6 +104,7 @@
       </section>
     </aside>
     <div class="board">
+      <div id="watchBar" hidden><span id="watchNow"></span><button id="quickPause"></button></div>
       <canvas id="map" tabindex="0" aria-label="Hex map of Western Europe and North Africa. Drag to pan and scroll to zoom."></canvas>
       <div id="bridgeActions" role="group" aria-label="Bridge orders" hidden></div>
       <div class="jump" id="jump">
@@ -117,6 +138,10 @@
     <p>Allies are blue, Axis red. Gray neutral armies become active on 10 May 1940. Each date has two turns, Allies first. The calendar advances in days during major offensives and longer intervals between operations. The starting armies cover their historical sectors. Counters sample their regiments and equivalent units. Reinforcements and strategic transfers follow the calendar.</p>
     <p>Set either command to Human, Balanced, Hold or No orders. End side commits manual orders and starts the opposing computer if assigned. Run AI continues until a human turn or pause. Step side delegates a single turn, using Balanced for a human. Next phase and To 1945 simulate both computer commands. Change a selector to take over.</p>
     <p>Supplies provide two reserve points per date. An idle, damaged counter spends one to recover one strength. Air cover contests the air track instead. An advantage of four or more adds one point to attacks. On 8 May 1945 the Allies need Paris, 14 of 20 objectives and three of the six in Germany. The Axis wins by preventing any of these.</p>
+    <h2>Linked battles</h2>
+    <p>Each of 20 campaigns has five sectors with four simulated missions apiece. Watch both sides, step a side, or pause and command the active color. Next battle completes the current fight with AI. Replay restores the original deployment of this fight including any carried damage. Picking a campaign or engagement starts a new run, rebuilding earlier results in that campaign with balanced AI.</p>
+    <p>Win by meeting the attack objective at the deadline, or prevent it as defender. Elimination wins immediately. From round three a weaker force at 11 total strength or less withdraws at the end of the round if it is also losing on objectives. Each win scores one point in the campaign.</p>
+    <p>Survivors regain up to two strength between fights. After two and four survivals their maximum rises to seven and eight. A star marks a veteran. Lost units retire and fresh formations fill their places. Each new campaign starts with its own roster. All deployments and engagements are fictionalized.</p>
     <h2>Defend the cities</h2>
     <p>In the short scenarios you command the blue counters. Hold two of the three gold objectives in the Saar or the single objective at Carentan after the last enemy turn. A city changes hands when a unit enters and stays under that side’s control until retaken. Lose every objective or your entire force and the campaign ends immediately after the enemy turn. Eliminating every invader wins outright.</p>
     <h2>Issue orders</h2>
@@ -138,6 +163,6 @@
     <p>Base geography from Natural Earth and NOAA ETOPO5. Forest terrain adapted from Stefan Kern (2021), <a href="https://www.fdr.uni-hamburg.de/record/8561">MODIS forest and vegetation cover</a>, Universität Hamburg, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   </dialog>
   <script src="core-wasm.js"></script><script src="board.js"></script><script src="grid.js"></script><script src="atlas.js"></script>
-  <script src="key.js"></script><script src="campaign.js"></script><script src="game.js"></script>
+  <script src="key.js"></script><script src="campaign.js"></script><script src="game.js"></script><script src="battles.js"></script>
 </body>
 </html>

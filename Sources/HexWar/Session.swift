@@ -24,6 +24,8 @@ struct Regiment: Identifiable {
   let allowance: Int32
   let ready: Bool
   let neutral: Bool
+  let survived: Int32
+  let maximum: Int32
   var group: Int32 { data.group }
   var badge: String { string(hw_badge(group)) }
   var command: String { string(hw_command(group)) }
@@ -41,7 +43,8 @@ struct Destination: Identifiable {
 
 struct Scenario: Identifiable {
   let id: Int32
-  var title: String { string(hw_title(id)) }
+  var series: Bool { id == -1 }
+  var title: String { series ? "Linked battles" : string(hw_title(id)) }
   var west: Bool { hw_campaign(id) != 0 }
   var sea: Bool { hw_speed(id) > 0 }
   var side: String { string(hw_side(id, 0)) }
@@ -49,11 +52,17 @@ struct Scenario: Identifiable {
   var start: String { string(hw_date(id)) }
   var turns: Int32 { hw_limit(id) }
   var required: Int32 { hw_required(id) }
-  static let all = (0..<hw_scenarios()).map(Scenario.init)
+  static let all = (0..<hw_scenarios()).map(Scenario.init) + [Scenario(id: -1)]
 }
 
 struct SavedOrder: Codable {
   let kind, unit, hex: Int32
+}
+
+private struct SavedSeries: Codable {
+  let origin: Int32
+  let orders: [SavedOrder]
+  let digest: UInt32
 }
 
 @MainActor
@@ -86,6 +95,17 @@ final class Session: ObservableObject {
     notice = priority == before ? "One change per turn. Undo to revise." : ""
   }
   @Published var automatic = false
+  @Published var secondsPerSide = 0.8
+  private var origin: Int32 = 0
+  private let seriesKey = "hexwartwo.battles.v1"
+  var battle: Int32 { hw_battle(game) }
+  var atEnd: Bool { battle == hw_battles() - 1 && result != 0 }
+  var interval: Double {
+    if !scene.series { return scene.west ? 0.33 : 1.2 }
+    if result != 0 { return max(0.62, secondsPerSide * 2.4) }
+    if turn == 1 { return max(0.35, secondsPerSide * 1.5) }
+    return secondsPerSide
+  }
   @Published var camera = Camera()
   @Published var viewport = CGSize(width: 1024, height: 760)
   @Published var notice = ""
@@ -105,6 +125,7 @@ final class Session: ObservableObject {
     (0..<hw_report_count(game)).reversed().map { string(hw_report(game, $0)) }
   }
   var date: String {
+    if scene.series { return string(hw_period(battle)) }
     let f = DateFormatter()
     f.locale = Locale(identifier: "en_US_POSIX")
     f.timeZone = TimeZone(secondsFromGMT: 0)
@@ -130,6 +151,16 @@ final class Session: ObservableObject {
   }
   deinit { hw_destroy(game) }
   func start(_ n: Int32, fresh: Bool = false) {
+    if n == -1 {
+      if !fresh, persistence, let data = UserDefaults.standard.data(forKey: seriesKey),
+        let saved = try? JSONDecoder().decode(SavedSeries.self, from: data),
+        loadBattle(saved.origin, orders: saved.orders, digest: saved.digest) {
+        automatic = !atEnd
+      } else {
+        seekBattle(0, watch: true)
+      }
+      return
+    }
     guard hw_start(game, n) != 0 else { return }
     automatic = false
     scene = Scenario(id: n)
@@ -151,12 +182,54 @@ final class Session: ObservableObject {
     refresh()
     fit()
   }
+  @discardableResult
+  private func loadBattle(_ n: Int32, orders saved: [SavedOrder], digest: UInt32? = nil) -> Bool {
+    guard saved.count < 90000, hw_battle_seek(game, n) != 0 else { return false }
+    for a in saved {
+      guard hw_apply(game, a.kind, a.unit, a.hex) != 0 else { return false }
+    }
+    if let digest, digest != hw_digest(game) { return false }
+    scene = Scenario(id: -1)
+    origin = n
+    history = saved
+    notice = ""
+    formation = -1
+    refresh()
+    fit()
+    return true
+  }
+  func seekBattle(_ n: Int32, watch: Bool) {
+    if loadBattle(n, orders: []) { automatic = watch }
+  }
+  func replayBattle() {
+    let last = history.lastIndex { $0.kind == HW_NEXT_BATTLE } ?? -1
+    loadBattle(origin, orders: Array(history.prefix(last + 1)))
+  }
+  func nextBattle() {
+    guard scene.series, !atEnd else { return }
+    while result == 0 {
+      guard hw_apply(game, Int32(HW_AUTO), 0, 0) != 0 else { return }
+      history.append(SavedOrder(kind: Int32(HW_AUTO), unit: 0, hex: 0))
+    }
+    if hw_battle_next(game) != 0 {
+      if battle % hw_operation_size() == 0 {
+        origin = battle
+        history = []
+      } else {
+        history.append(SavedOrder(kind: Int32(HW_NEXT_BATTLE), unit: 0, hex: 0))
+      }
+    }
+    formation = -1
+    refresh()
+    fit()
+  }
   private func refresh() {
     units = (0..<hw_count(game)).map {
       Regiment(
         id: $0, name: string(hw_name(game, $0)), data: hw_unit(game, $0).pointee,
         allowance: hw_allowance(game, $0), ready: hw_commandable(game, $0) > 0,
-        neutral: hw_neutral(game, $0) > 0)
+        neutral: hw_neutral(game, $0) > 0, survived: hw_survived(game, $0),
+        maximum: hw_max_strength(game, $0))
     }
     objectives = (0..<hw_goal_count(game)).map {
       Destination(
@@ -172,10 +245,15 @@ final class Session: ObservableObject {
       transport[u.id] = [u.pos] + (0..<u.data.remaining).map { hw_leg(game, u.id, $0) }
     }
     if !groups.contains(formation) { formation = -1 }
-    if result != 0 { automatic = false }
+    if result != 0 && (!scene.series || atEnd) { automatic = false }
     selected = -1
     orders = []
-    if persistence, let data = try? JSONEncoder().encode(history) {
+    if persistence && scene.series {
+      let saved = SavedSeries(origin: origin, orders: history, digest: hw_digest(game))
+      if let data = try? JSONEncoder().encode(saved) {
+        UserDefaults.standard.set(data, forKey: seriesKey)
+      }
+    } else if persistence, let data = try? JSONEncoder().encode(history) {
       UserDefaults.standard.set(data, forKey: storageKey)
     }
   }
@@ -234,7 +312,8 @@ final class Session: ObservableObject {
     }
   }
   func advance(auto: Bool) {
-    let strategy = scene.west ? max(0, controllers[active]) : policy
+    if scene.series && auto && result != 0 { nextBattle(); return }
+    let strategy = scene.series ? 0 : scene.west ? max(0, controllers[active]) : policy
     if !auto { automatic = false }
     apply(Int32(auto ? HW_AUTO : HW_END), auto ? Int32(strategy) : 0, 0)
     if scene.west {

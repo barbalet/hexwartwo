@@ -272,6 +272,13 @@ int hw_speed(int n) { return SC(n, speed, 0); }
 typedef struct {
     int a, b;
 } Crossing;
+enum { WING = 5, FIELD_UNITS = WING * 2 };
+typedef struct {
+    Scenario scenario;
+    Deployment roster[FIELD_UNITS];
+    char replacements[FIELD_UNITS][32];
+    int index, first, wins[2], issued[2], lineage[FIELD_UNITS], survived[FIELD_UNITS];
+} Series;
 typedef struct {
     HWUnit units[MAX_UNITS];
     struct {
@@ -280,6 +287,7 @@ typedef struct {
     int lost[MAX_GOALS], turn, result, sailed;
     int fallen, air, plan[2], reserve[2], planned;
     int evacuation;
+    int attacks[2], moves[2], captures;
     int nbroken, nlog;
     Crossing broken[MAX_BROKEN];
     char reports[REPORTS][LENGTH];
@@ -289,6 +297,7 @@ typedef struct {
 } Route;
 struct HWGame {
     const Scenario *sc;
+    Series series;
     State s, history[MAX_UNITS];
     int undo, goal[MAX_GOALS], port[MAX_GOALS];
     HWOrder options[MAX_ORDERS];
@@ -299,13 +308,18 @@ struct HWGame {
     int parent[N], distance[N], queue[N], heap_index[N], heap_count;
 };
 static int western(const HWGame *g) { return g->sc->units == west; }
+static int series(const HWGame *g) { return g->sc == &g->series.scenario; }
 int hw_campaign(int n) { return VALID(n, COUNT(scenarios)) && scenarios[n].units == west; }
 const char *hw_sector(const HWGame *g, int i) {
     if (!western(g) || !VALID(i, COUNT(west)))
         return "";
     return hw_place(CELL(west[i].x, west[i].y));
 }
-int hw_active(const HWGame *g) { return western(g) && !(g->s.turn & 1); }
+int hw_active(const HWGame *g) {
+    if (series(g))
+        return g->series.first ^ ((g->s.turn - 1) & 1);
+    return western(g) && !(g->s.turn & 1);
+}
 int hw_calendar(const HWGame *g) { return western(g) ? calendar[(g->s.turn - 1) / 2] : 0; }
 static int in_low_countries(int p) {
     return owners[p] == BELGIUM || owners[p] == LUXEMBOURG || owners[p] == NETHERLANDS;
@@ -385,7 +399,7 @@ void hw_destroy(HWGame *g) {
     (void)g;
 #endif
 }
-int hw_scenario(const HWGame *g) { return (int)(g->sc - scenarios); }
+int hw_scenario(const HWGame *g) { return series(g) ? -1 : (int)(g->sc - scenarios); }
 int hw_turn(const HWGame *g) { return g->s.turn; }
 int hw_result(const HWGame *g) { return g->s.result; }
 int hw_sailed(const HWGame *g) { return g->s.sailed; }
@@ -445,7 +459,7 @@ int hw_allowance(const HWGame *g, int i) {
     return u && !g->sc->speed ? budget(u) / 2 : 0;
 }
 static int allowed(const HWGame *g, int p) {
-    if (western(g))
+    if (western(g) || series(g))
         return VALID(p, N) && !wet(p) &&
                (owners[p] == FRANCE || owners[p] == GERMANY || owners[p] == UNITED_KINGDOM ||
                 in_low_countries(p) || owners[p] == ITALY);
@@ -656,8 +670,11 @@ static void occupy(HWGame *g, int i, int p) {
     u->pos = p;
     int j = goal_index(g, p);
     if (j >= 0 && g->s.lost[j] != u->enemy) {
+        if (series(g))
+            g->s.captures++;
         g->s.lost[j] = u->enemy;
-        record(g, hw_place(p), u->enemy ? " fell" : " secured", "");
+        const char *place = hw_place(p);
+        record(g, *place ? place : "Objective", u->enemy ? " fell" : " secured", "");
     }
 }
 static void begin_trail(HWGame *g, int i) {
@@ -738,6 +755,10 @@ static void attack(HWGame *g, int i, int j) {
 static void perform(HWGame *g, int i, HWOrder order) {
     HWUnit *u = &g->s.units[i];
     int p = order.hex;
+    if (series(g)) {
+        g->s.moves[u->enemy] += order.kind == HW_MOVE;
+        g->s.attacks[u->enemy] += order.kind == HW_ATTACK;
+    }
     switch (order.kind) {
     case HW_MOVE:
         if (order.value > budget(u)) {
@@ -1026,7 +1047,10 @@ static void automate(HWGame *g, int policy, int group) {
     }
 }
 #include "Western.inc"
+#include "Battles.inc"
 int hw_apply(HWGame *g, int kind, int i, int hex) {
+    if (kind == HW_NEXT_BATTLE)
+        return !i && !hex && hw_battle_next(g);
     if (!g || g->s.result)
         return 0;
     if (kind == HW_PLAN && western(g)) {
@@ -1043,7 +1067,9 @@ int hw_apply(HWGame *g, int kind, int i, int hex) {
             return 0;
         State *prior = &g->history[g->undo];
         *prior = g->s;
-        if (western(g))
+        if (series(g))
+            battle_ai(g, HW_BALANCED, i);
+        else if (western(g))
             west_ai(g, HW_BALANCED, i);
         else
             automate(g, HW_BALANCED, i);
@@ -1059,12 +1085,16 @@ int hw_apply(HWGame *g, int kind, int i, int hex) {
         if (kind == HW_AUTO) {
             if (!VALID(i, 3))
                 return 0;
-            if (western(g))
+            if (series(g))
+                battle_ai(g, i, -1);
+            else if (western(g))
                 west_ai(g, i, -1);
             else
                 automate(g, i, -1);
         }
-        if (western(g))
+        if (series(g))
+            battle_end(g);
+        else if (western(g))
             west_end(g);
         else
             end_turn(g);
@@ -1097,7 +1127,7 @@ int hw_validate(const HWGame *g) {
         return 0;
     for (int i = 0; i < g->sc->count; i++) {
         const HWUnit *u = hw_unit(g, i);
-        if (!VALID(u->pos, N) || !VALID(u->hp, 7) || !VALID(u->group, COUNT(groups)))
+        if (!VALID(u->pos, N) || !VALID(u->hp, hw_max_strength(g, i) + 1) || !VALID(u->group, COUNT(groups)))
             return 0;
         if (!u->hp)
             continue;
@@ -1135,6 +1165,23 @@ int hw_validate(const HWGame *g) {
 unsigned int hw_digest(const HWGame *g) {
     unsigned int x = (unsigned)hw_scenario(g);
 #define FEED(v) x = x * 16777619u + (unsigned)(v)
+    if (series(g)) {
+        FEED(g->series.index);
+        FEED(g->series.first);
+        FEED(g->s.captures);
+        for (int i = 0; i < 2; i++) {
+            FEED(g->series.wins[i]);
+            FEED(g->series.issued[i]);
+            FEED(g->s.attacks[i]);
+            FEED(g->s.moves[i]);
+        }
+        for (int i = 0; i < FIELD_UNITS; i++) {
+            FEED(g->series.survived[i]);
+            FEED(g->series.lineage[i]);
+            FEED(g->s.units[i].role);
+            FEED(g->s.units[i].group);
+        }
+    }
     FEED(g->s.turn);
     FEED(g->s.result);
     FEED(g->s.sailed);

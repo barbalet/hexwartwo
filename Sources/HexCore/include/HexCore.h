@@ -8,7 +8,7 @@ extern "C" {
    space, order history and convoy routes. Entries returned by pointer are
    borrowed until the next operation on the game. */
 typedef struct HWGame HWGame;
-enum { HW_MOVE = 1, HW_ATTACK, HW_BRIDGE, HW_SAIL, HW_END, HW_AUTO, HW_GROUP, HW_PLAN };
+enum { HW_MOVE = 1, HW_ATTACK, HW_BRIDGE, HW_SAIL, HW_END, HW_AUTO, HW_GROUP, HW_PLAN, HW_NEXT_BATTLE };
 enum { HW_INFANTRY, HW_CAVALRY, HW_ARMOR, HW_PARACHUTE, HW_GLIDER, HW_MOTORIZED };
 enum { HW_BALANCED, HW_HOLD, HW_PASSIVE };
 typedef struct {
@@ -43,6 +43,28 @@ const char *hw_site_name(int site);
 const char *hw_place(int hex);
 
 int hw_scenarios(void);
+/* The battle series is a separate catalog. IDs are zero based. Fresh starts
+   isolate one fight. Seek reconstructs earlier AI results in this operation.
+   Next uses the actual survivors and requires a completed fight. */
+int hw_battles(void);
+int hw_operation_size(void);
+const char *hw_operation(int battle);
+const char *hw_period(int battle);
+const char *hw_location(int battle);
+const char *hw_mission(int battle);
+const char *hw_objective(int battle);
+int hw_battle_limit(int battle); /* side turns */
+int hw_battle_start(HWGame *game, int battle);
+int hw_battle_seek(HWGame *game, int battle);
+int hw_battle_next(HWGame *game);
+int hw_battle(const HWGame *game); /* -1 outside the series */
+int hw_battle_wins(const HWGame *game, int side);
+int hw_battle_attacks(const HWGame *game, int side);
+int hw_battle_moves(const HWGame *game, int side);
+int hw_battle_captures(const HWGame *game);
+int hw_survived(const HWGame *game, int unit);
+int hw_max_strength(const HWGame *game, int unit);
+int hw_lineage(const HWGame *game, int unit); /* unique within an operation */
 const char *hw_id(int scenario);
 const char *hw_title(int scenario);
 const char *hw_date(int scenario);
@@ -57,7 +79,7 @@ const char *hw_badge(int group);
 HWGame *hw_create(void);
 void hw_destroy(HWGame *game);
 int hw_start(HWGame *game, int scenario);
-int hw_scenario(const HWGame *game);
+int hw_scenario(const HWGame *game); /* -1 in the separate battle series */
 int hw_turn(const HWGame *game);
 /* Campaign dates have an Allied turn followed by an Axis turn.
    The enemy field is a fixed allegiance (0 blue, 1 red). */

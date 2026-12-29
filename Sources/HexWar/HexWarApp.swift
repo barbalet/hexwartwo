@@ -64,6 +64,9 @@ struct OperationsView: View {
         Text("WESTERN THEATRE").font(.system(size: 11, weight: .bold)).tracking(2).foregroundStyle(
           Color.brass)
         Spacer()
+        if !s.scene.series {
+          Button("▶  Watch battles") { s.start(-1) }.buttonStyle(.plain).foregroundStyle(Color.brass)
+        }
         HStack {
           Image(systemName: "magnifyingglass")
           TextField("Find a city", text: $query).textFieldStyle(.plain)
@@ -96,7 +99,9 @@ struct OperationsView: View {
             }.labelsHidden().pickerStyle(.menu).frame(maxWidth: .infinity)
             Text(s.date.uppercased()).font(.caption.bold()).tracking(1.3).foregroundStyle(
               Color.rust)
-            if s.scene.west {
+            if s.scene.series {
+              BattleSeriesPanel(s: s)
+            } else if s.scene.west {
               FrontCommandPanel(s: s)
             } else {
               Text(s.scene.title).font(.system(size: 26, weight: .bold, design: .serif))
@@ -135,7 +140,7 @@ struct OperationsView: View {
                 }
               }
             }
-            if s.result == 0 { commands }
+            if s.result == 0 && !(s.scene.series && s.automatic) { commands }
             formations
             if !s.reports.isEmpty {
               caption("Field reports")
@@ -143,7 +148,7 @@ struct OperationsView: View {
                 Text(msg).font(.callout).fixedSize(horizontal: false, vertical: true)
               }
             }
-            Button("Restart scenario") {
+            Button(s.scene.series ? "Restart battle series" : "Restart scenario") {
               s.automatic = false
               restarting = true
             }.foregroundStyle(Color.rust)
@@ -174,7 +179,7 @@ struct OperationsView: View {
     .frame(minWidth: 960, minHeight: 680).foregroundStyle(Color.ink)
     .preferredColorScheme(.light)
     .onReceive(
-      Timer.publish(every: s.scene.west ? 0.33 : 1.2, on: .main, in: .common).autoconnect()
+      Timer.publish(every: s.interval, on: .main, in: .common).autoconnect()
     ) { _ in
       if s.automatic { s.advance(auto: true) }
     }
@@ -200,7 +205,8 @@ struct OperationsView: View {
         VStack(alignment: .leading, spacing: 4) {
           Text(u.name + " · " + u.role).bold()
           Text(u.command + "  /  " + u.formation).font(.callout)
-          Text("\(u.data.hp)/6 strength · \((u.data.hp+1)/2) of 3 steps").font(.caption)
+          Text("\(u.data.hp)/\(u.maximum) strength · \(min(3,(u.data.hp+1)/2)) of 3 steps").font(.caption)
+          if s.scene.series { Text("Survived \(u.survived) prior battles").font(.caption) }
           if u.data.fordLeft > 0 {
             Text("Crossing to \(Board.label(u.data.ford)) · \(u.data.fordLeft) MP remaining")
               .font(.callout.bold()).foregroundStyle(Color.ford)
@@ -236,7 +242,7 @@ struct OperationsView: View {
           s.scene.sea
             ? (hw_sailed(s.game) == 1
               ? "Convoy booked. End turn to sail." : "Select a regiment from the roster below.")
-            : s.scene.west
+            : s.scene.west || s.scene.series
               ? (s.computer
                 ? "Run AI or switch to Human to take command."
                 : "Choose a " + (s.active == 0 ? "blue" : "red") + " counter to issue orders.")
@@ -247,12 +253,12 @@ struct OperationsView: View {
         Button("Next unit") { s.next() }.keyboardShortcut("n", modifiers: [])
         Button("Undo") { s.undo() }.disabled(!s.canUndo).keyboardShortcut("z", modifiers: .command)
         Spacer()
-        Button(s.scene.west ? "End side" : "End turn") { s.advance(auto: false) }.buttonStyle(
+        Button(s.scene.west || s.scene.series ? "End side" : "End turn") { s.advance(auto: false) }.buttonStyle(
           .borderedProminent
         ).tint(
           Color.ink)
       }.disabled(s.automatic || s.computer)
-      if !s.scene.west {
+      if !s.scene.west && !s.scene.series {
         caption("Automated play")
         Picker("Strategy", selection: $s.policy) {
           Text("Balanced").tag(0)
@@ -313,7 +319,7 @@ struct OperationsView: View {
               .foregroundStyle(.white).background(
                 u.neutral ? Color.gray : u.enemy ? Color.rust : .army,
                 in: RoundedRectangle(cornerRadius: 3))
-              Text(u.name).lineLimit(1)
+              Text((u.maximum > 6 ? "★ " : "") + u.name).lineLimit(1)
               Spacer()
               if s.scene.sea {
                 Text(
@@ -323,7 +329,7 @@ struct OperationsView: View {
                     : Board.label(u.pos)
                 ).font(.caption)
               } else {
-                Text(u.data.fordLeft > 0 ? "Crossing" : u.data.spent == 0 ? "\(u.data.hp)/6" : "Acted").font(.caption)
+                Text(u.data.fordLeft > 0 ? "Crossing" : u.data.spent == 0 ? "\(u.data.hp)/\(u.maximum)" : "Acted").font(.caption)
               }
             }.padding(3).background(s.selected == u.pos ? Color.brass.opacity(0.5) : .clear)
               .contentShape(Rectangle())
@@ -336,6 +342,11 @@ struct OperationsView: View {
     ScrollView {
       VStack(alignment: .leading, spacing: 16) {
         Text("Field manual").font(.largeTitle.bold())
+        if s.scene.series {
+          Text("Watch both sides or pause to command the active color. Next battle resolves the rest of this fight automatically. Replay keeps the opening roster. Jumping rebuilds the preceding fights of that campaign with balanced AI.")
+          Text("The attacker must meet the listed objective at the deadline. Wiping out a force wins immediately. From round three, a weaker force with 11 strength or less withdraws at the end of a round if losing on objectives. Each win earns one campaign point.")
+          Text("Survivors recover up to two points per battle. After two and four survivals, their strength limit rises to seven and eight. Destroyed regiments retire. Fresh units fill the vacancies. Each 20-battle campaign has its own roster.")
+        }
         if s.scene.west {
           Text(
             "Allies are blue and Axis red. Choose Human for either or both commands, or set an AI strategy. End side hands over and runs an assigned computer. Run AI stops at a human turn. Step side delegates one turn. Both AIs enable fast simulation."
@@ -357,7 +368,7 @@ struct OperationsView: View {
           "Violet markers show unbridged crossings. Add 3 MP to the terrain cost. The unit stays on the near bank and pays automatically each turn until it crosses. This also applies to an advance after combat. If the landing hex is occupied, the crossing is cancelled. Intact bridges cost ½ MP. Select a ready unit on either bank and click the red scissors to blow the bridge or the green + to repair it. Either action takes one order. A destroyed bridge blocks both sides. Undo is available until the turn ends."
         )
         Text(
-          "Adjacent attacks inflict three points. Support adds one. Cover and river defenses each subtract one. A surviving defender returns one hit. A regiment that waits recovers one point. Losing all objectives or all regiments ends the defense."
+          "Adjacent attacks inflict three points. Support adds one. Cover and river defenses each subtract one. A surviving defender returns one hit. In the original Saar and Carentan scenarios, resting defenders recover one point and losing all objectives or all defending regiments ends the defense."
         )
         Text(
           "Channel build-up is a transport exercise. Select a regiment and port. Send one convoy each day. Longer routes need an early start. Autoplay runs the remaining orders, then advances the day. Balanced reinforces open objectives or prioritizes long crossings. Hold attacks in place. No orders runs a passive test."

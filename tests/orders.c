@@ -69,11 +69,69 @@ static int choice(int n) {
     return (int)((seed >> 8) % (unsigned)n);
 }
 
+static void battle_checks(HWGame *g) {
+    assert(hw_battles() == 400 && hw_operation_size() == 20);
+    assert(!hw_battle_next(g) && !hw_battle_start(g, -1) && !hw_battle_start(g, hw_battles()));
+    int ids[10] = {0}, xp[10] = {0}, strength[10] = {0};
+    int retired[256] = {0}, veterans = 0, replacements = 0;
+    assert(hw_battle_start(g, 0));
+    for (int n = 0; n < hw_battles(); n++) {
+        if (n)
+            assert(hw_battle_next(g));
+        assert(hw_battle(g) == n && hw_scenario(g) == -1 && hw_count(g) == 10);
+        assert(hw_battle_wins(g, 0) + hw_battle_wins(g, 1) == n % hw_operation_size());
+        assert(!hw_battle_next(g) && hw_validate(g));
+        if (!(n % hw_operation_size()))
+            memset(retired, 0, sizeof(retired));
+        for (int i = 0; i < 10; i++) {
+            int id = hw_lineage(g, i), cap = hw_max_strength(g, i);
+            assert(id > 0 && id < 256 && !retired[id]);
+            int returning = n % hw_operation_size() && strength[i];
+            if (returning) {
+                assert(id == ids[i] && hw_survived(g, i) == xp[i] + 1);
+                assert(hw_unit(g, i)->hp == (strength[i] + 2 > cap ? cap : strength[i] + 2));
+            } else {
+                assert(!hw_survived(g, i) && cap == 6 && hw_unit(g, i)->hp == 6);
+                replacements += n % hw_operation_size() != 0;
+            }
+            ids[i] = id;
+            xp[i] = hw_survived(g, i);
+            assert(cap == 6 + (xp[i] >= 2) + (xp[i] >= 4));
+            veterans += cap == 8;
+        }
+        for (int t = 0; !hw_result(g); t++) {
+            assert(t < hw_battle_limit(n));
+            int side = hw_active(g);
+            for (int i = 0; i < 10; i++) {
+                if (!hw_orders(g, i))
+                    continue;
+                HWOrder opt = *hw_option(g, 0);
+                unsigned before = hw_digest(g);
+                assert(hw_apply(g, opt.kind, i, opt.hex) && hw_validate(g));
+                assert(hw_undo(g) && before == hw_digest(g));
+                break;
+            }
+            assert(hw_apply(g, HW_AUTO, HW_BALANCED, 0) && hw_validate(g));
+            assert(hw_result(g) || hw_active(g) != side);
+        }
+        assert(hw_battle_attacks(g, 0) && hw_battle_attacks(g, 1));
+        for (int i = 0; i < 10; i++) {
+            strength[i] = hw_unit(g, i)->hp;
+            if (!strength[i])
+                retired[ids[i]] = 1;
+        }
+    }
+    assert(!hw_battle_next(g) && veterans > 0 && replacements > 0);
+    assert(hw_start(g, 0) && hw_battle(g) == -1 && !hw_battle_next(g));
+    puts("400 battles passed survivor, replacement, promotion, command and operation reset checks.");
+}
+
 int main(void) {
     HWGame *g = hw_create();
     assert(g);
     map_checks();
     river_orders(g);
+    battle_checks(g);
     int total = 0, decisions = 0;
     for (int s = 0; s < hw_scenarios(); s++) {
         for (int run = 0; run < (hw_campaign(s) ? 4 : 100); run++) {

@@ -3,7 +3,8 @@ CORE := Sources/HexCore/HexCore.c
 HEADER := Sources/HexCore/include/HexCore.h
 MAP := Sources/HexCore/map.inc
 ROSTER := Sources/HexCore/WestRoster.inc
-DATA := $(MAP) $(ROSTER) Sources/HexCore/WestGroups.def Sources/HexCore/Western.inc
+DATA := $(MAP) $(ROSTER) Sources/HexCore/WestGroups.def Sources/HexCore/Western.inc \
+	Sources/HexCore/Battles.inc Sources/HexCore/Operations.inc
 CFLAGS := -std=c11 -Wall -Wextra -Werror -ISources/HexCore/include
 WASM_CC ?= $(firstword $(wildcard /opt/homebrew/opt/llvm/bin/clang) clang)
 WASM_LD ?= $(firstword $(shell command -v wasm-ld) $(wildcard $(HOME)/.rustup/toolchains/*/lib/rustlib/*/bin/gcc-ld/wasm-ld) wasm-ld)
@@ -12,7 +13,7 @@ SCALE ?= 32
 JPEG ?= dist/Western-Front-print.jpg
 
 .PHONY: all mac web sim playtest check test browser history check-web print geography
-all: mac web playtest
+all: mac web playtest battles
 
 .build dist:
 	mkdir -p $@
@@ -25,10 +26,18 @@ mac: $(DATA)
 	swift build -c release --scratch-path .build/swift
 	sh tools/macos.sh
 
-.build/hexsim: $(CORE) $(HEADER) $(DATA) Sources/HexSim/main.c Sources/HexSim/Trace.h | .build
+.build/hexsim: $(CORE) $(HEADER) $(DATA) Sources/HexSim/main.c Sources/HexSim/Trace.h Sources/HexSim/Battles.h | .build
 	$(CC) $(CFLAGS) -O2 $(CORE) Sources/HexSim/main.c -o $@
 
 sim: .build/hexsim
+
+.PHONY: battles
+battles: sim web | dist
+	.build/hexsim battles linked > dist/battles-linked.csv
+	.build/hexsim battles fresh > dist/battles-fresh.csv
+	.build/hexsim battles hold > dist/battles-hold.csv
+	.build/hexsim battles report > dist/HexWar-Results.html
+	zip -q -j dist/HexWar-Battles.zip dist/HexWar-Battles.html dist/HexWar-Results.html dist/battles-linked.csv dist/battles-fresh.csv dist/battles-hold.csv BATTLES.md LICENSE
 
 playtest: sim | dist
 	.build/hexsim all all 1 > dist/playtests.csv
@@ -64,7 +73,7 @@ check-web: web sim
 	$(NODE) tests/verify.js
 	$(NODE) tests/parity.js .build/hexsim
 
-browser: web
+browser: battles
 	$(NODE) tests/wasm_browser.js
 
 print: tools/print_map.c tools/art.h tools/art.inc $(MAP) | .build dist

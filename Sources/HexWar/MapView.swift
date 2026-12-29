@@ -425,6 +425,9 @@ struct BattleMap: View {
           x: pt.x - r * 0.33, y: pt.y - r * 0.15, width: r * 0.66, height: r * 0.30)
         tile.fill(Path(roundedRect: bounds, cornerRadius: 2), with: .color(fill))
         tile.draw(badge, at: pt)
+        if u.maximum > 6 {
+          label(u.maximum == 8 ? "★★" : "★", CGPoint(x: p.x + r * 0.32, y: pt.y), max(9, r * 0.23), .brass)
+        }
       }
     }
     for o in s.orders where o.kind == HW_MOVE && z >= 12 {

@@ -6,7 +6,8 @@ const {hex,line,disk,text,sans}=Atlas;
 const small=matchMedia('(max-width:740px)');
 let w,h,dpr,zoom,cx,cy,dirty=true,queued=false,hover=-1,selection=-1;
 let state=null,options=null,noticeTimer;
-const side=()=>War.scenarios[state.id];
+const side=()=>War.scenario(state);
+const series=()=>state?.id==='series';
 const shipping=()=>state?.id==='convoy';
 const west=()=>state?.id==='west';
 const labels=['Allies','Axis'];
@@ -22,7 +23,8 @@ function load(id){
   try{return JSON.parse(localStorage.getItem(saveKey(id)));}catch{return null;}
 }
 function save(){
-  try{const {id,turn,result,commands,digest}=state;localStorage.setItem(saveKey(id),JSON.stringify({id,turn,result,commands,digest,command}));}catch{
+  if(series()&&battlePreview)return;
+  try{const {id,turn,result,commands,digest,origin,battle}=state;localStorage.setItem(saveKey(id),JSON.stringify({id,turn,result,commands,digest,command,origin,battle}));}catch{
     message('Storage unavailable. This game will last until the tab closes.');
   }
 }
@@ -96,6 +98,9 @@ function pause(){
 }
 function overview(){
   pause();formation=-1;
+  $('watchBar').hidden=$('series').hidden=true;
+  const record=load('series');
+  $('watchEntry').textContent=War.battles[record?.battle]?'Resume battle '+(record.battle+1)+' →':'Play the series →';
   state=null;selection=-1;options=null;moveKey();
   $('frontJump').hidden=true;
   $('start').hidden=$('jump').hidden=false;$('play').hidden=true;
@@ -109,7 +114,9 @@ function overview(){
   $('panel').scrollTop=0;showPanel();focusTheatre();
 }
 function start(id,fresh=false){
+  $('reset').hidden=false;
   pause();formation=-1;
+  $('watchBar').hidden=$('series').hidden=true;
   $('key').open=false;
   const prior=fresh?null:load(id);
   goalsOpen=false;
@@ -183,7 +190,10 @@ function updatePanel(){
   $('operational').innerHTML='';
   $('end').disabled=false;
   $('end').textContent='End turn';
-  if(west()){
+  if(series()){
+    renderBattle();
+    info='';
+  }else if(west()){
     $('brief').innerHTML=campaignPanel();
     info='';
   }
@@ -197,7 +207,7 @@ function updatePanel(){
     if(head&&Number(head.enemy)===state.active&&!head.neutral&&!automated()&&!state.result)info+='<button class="fitButton" id="groupOrder">Auto-order formation</button>';
   }
   if(west()&&formation>=0)info+='<div class="ports">'+state.units.filter(a=>a.hp&&inFormation(a)).map(a=>'<button data-select="'+a.id+'">'+a.name+'<small>'+a.hp+'/6</small></button>').join('')+'</div>';
-  if(!state.result&&!shipping()){
+  if(!state.result&&!shipping()&&(!series()||!autoTimer)){
     info+='<h2>Orders &nbsp; / &nbsp; '+ready().length+' ready</h2>';
     if(u){
       info+='<div class="unit '+(u.enemy?'enemy':'')+'"><b>'+u.name+' · '+u.type+'</b>'+
@@ -291,6 +301,7 @@ function counter(u){
     const col=u.enemy?'#7b2d22':'#12456c';
     c.fillStyle=col;c.fillRect(-.53,-.68,.67,.29);
     text(c,u.badge,-.196,-.539,.24,sans,'#fff5ce');
+    if(u.max>6)text(c,u.max===8?'★★':'★',.34,-.56,.24,sans,'#ffc647','center','#252a26',.05);
   }
   c.scale(.73,.73);
   const fill=u.neutral||u.spent&&!shipping()?'#687877':u.enemy?'#9d3827':'#14527c';
@@ -365,7 +376,8 @@ function draw(){
         ctx.rotate(Math.atan2(y(b)-y(a),x(b)-x(a)));
         line(ctx,[.19,0,-.125,-.15,-.125,.15],Atlas.paper,.03,edge);ctx.restore();
       }
-      for(const u of state.units)if(u.hp)counter(u);
+      if(series())drawBattleCounters();
+      else for(const u of state.units)if(u.hp)counter(u);
       if(options)for(const i of options.attacks)mark(i,'#d112151f','#e7371d',.15);
     }
     if(selection>=0){mark(selection,null,'#192f33',Math.max(.21,3.5/zoom));mark(selection,null,'#fffadd',Math.max(.125,2/zoom));}
@@ -437,7 +449,8 @@ function readout(){
   moveKey();
   const i=hover<0?selection:hover;
   if(i<0){
-    $('readout').textContent=state?side().title+'  ·  '+War.date(state)+'  ·  '+(state.result||ready().length+' units ready'):'Drag to pan   ·   Scroll to zoom   ·   Click a hex to inspect';
+    $('readout').textContent=series()?side().operation+'  ·  '+side().mission+'  ·  '+state.log.at(-1):
+      state?side().title+'  ·  '+War.date(state)+'  ·  '+(state.result||ready().length+' units ready'):'Drag to pan   ·   Scroll to zoom   ·   Click a hex to inspect';
     return;
   }
   const u=state&&War.at(state,i),waters=[...new Set(neighbors[i].map(j=>river(i,j)).filter(Boolean))];
@@ -503,7 +516,8 @@ map.addEventListener('wheel',e=>{
   e.preventDefault();zoomAt(Math.exp(-Math.max(-200,Math.min(200,e.deltaY))*.002),e.offsetX,e.offsetY);
 },{passive:false});
 window.onkeydown=e=>{
-  if(e.target===$('search')||$('manual').open)return;
+  if(e.target===$('search')||$('manual').open||e.target.tagName==='SELECT')return;
+  if(series()&&e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggleBattles();return;}
   if(e.key==='Escape')choose(-1);
   if(e.key==='+'||e.key==='=')zoomAt(1.4);
   if(e.key==='-')zoomAt(1/1.4);
@@ -626,7 +640,7 @@ function fastWest(finish){
 }
 $('phaseWest').onclick=()=>fastWest(false);
 $('finishWest').onclick=()=>fastWest(true);
-$('end').onclick=()=>{pause();if(west())westStep(false,true);else advanceTurn(false);};
+$('end').onclick=()=>{pause();if(series())battleStep(false);else if(west())westStep(false,true);else advanceTurn(false);};
 $('step').onclick=()=>{pause();advanceTurn(true);};
 $('auto').onclick=()=>{
   if(autoTimer){pause();return;}

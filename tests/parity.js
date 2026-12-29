@@ -85,3 +85,26 @@ for(const allied of policies)for(const axis of policies){
 assert.equal(row,rows.length);
 assert.ok(armistices&&continued);
 console.log(row,'campaign turns match across all nine pairings.',armistices,'armistices and',continued,'continued defenses.');
+
+// The viewer must reproduce every linked C result including the survivor
+// identities and the last result of each operation.
+const battles=execFileSync(process.argv[2]||'dist/hexsim',['battles'],{encoding:'utf8'})
+    .trim().split('\n').slice(1).map(line=>line.split(','));
+assert.equal(battles.length,400);
+assert.equal(battles.length,War.battles.length);
+const run=War.battle(0);
+for(const [i,row] of battles.entries()){
+  if(i)assert(War.nextBattle(run));
+  assert.equal(run.battle,i);
+  const before=run.digest;
+  while(!run.result)assert(War.auto(run));
+  assert.equal(run.digest,Number(row.at(-1)));
+  if(i%War.operationSize===War.operationSize-1){
+    const replay=War.replayBattle(run);
+    assert.equal(replay.digest,before);
+    assert.equal(War.restore({id:run.id,origin:run.origin,commands:run.commands}).digest,run.digest);
+    assert.equal(War.battle(i).digest,before);
+  }
+}
+assert(!War.nextBattle(run));
+console.log(battles.length+' linked battle outcomes match C, including seek and replay.');
